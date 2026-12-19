@@ -42,13 +42,11 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 
 **Terminé quand** toute la discussion fonctionne avec `IA_MODE=simule`, et que « mon imprimante ne marche pas » trouve l'article sur l'imprimante, mais pas celui sur le VPN.
 
-### 3. API d'IA et brouillon de ticket (branche `feature/api-ia`)
+### 3. API d'IA (branche `feature/api-ia`)
 
 - [ ] Choisir l'API avec l'équipe et noter la raison dans le journal
 - [ ] `ClientIAHttp` avec `java.net.http.HttpClient` et un délai de 20 secondes
 - [ ] Clé lue dans `IA_API_KEY`
-- [ ] `proposerBrouillon` : demander un JSON (titre, description, catégorie, impact), puis le vérifier
-- [ ] Si le JSON est invalide, brouillon fait avec les messages de l'employé
 
 **Terminé quand** l'assistant répond avec la vraie API, et que couper Internet ne bloque pas l'employé.
 
@@ -58,5 +56,5 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 - Ne gardez aucune transaction ouverte pendant l'appel à l'API.
 - N'envoyez à l'API ni le nom ni l'e-mail de l'employé.
 - Affichez la réponse de l'IA avec `textContent`, jamais `innerHTML`.
-- La création du ticket appartient à Abdelouafi. Vous fournissez seulement le brouillon.
+- Le bouton « Créer un ticket » ouvre `/tickets/nouveau`. Le brouillon appartient à Soufiane, la création à Abdelouafi.
 - Les tests utilisent `ClientIASimule`, jamais la vraie API.

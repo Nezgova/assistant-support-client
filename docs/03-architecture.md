@@ -58,6 +58,7 @@ Chaque package a un seul responsable, pour limiter les conflits Git.
 | `compte` | Connexion, filtre, `UtilisateurService`, catégories | Soufiane |
 | `tempsreel` | `TicketEndpoint`, `MessageTicketService` | Soufiane |
 | `pilotage` | Tableau de bord, export | Soufiane |
+| `brouillon` | `BrouillonService` : ticket prérempli | Soufiane |
 
 ## 4. Contrats entre les membres
 
@@ -88,14 +89,18 @@ public record FiltreTicket(String texte, StatutTicket statut, Priorite priorite,
 public interface AssistantService {
     Conversation demarrer(UtilisateurConnecte u);
     ReponseAssistant repondre(Long conversationId, String texte, UtilisateurConnecte u);
-    BrouillonTicket proposerBrouillon(Long conversationId, UtilisateurConnecte u);
     void marquerResolue(Long conversationId, UtilisateurConnecte u);
 }
 public record ReponseAssistant(String texte, List<Article> articles, boolean secours) {}
-public record BrouillonTicket(String titre, String description, Long categorieId, Impact impact) {}
 public interface ClientIA {
     String generer(String consigne, List<MessageChat> messages) throws IAException;
 }
+
+// Fourni par Soufiane, appelé par Abdelouafi pour afficher le formulaire
+public interface BrouillonService {
+    BrouillonTicket proposerBrouillon(Long conversationId, UtilisateurConnecte u);
+}
+public record BrouillonTicket(String titre, String description, Long categorieId, Impact impact) {}
 
 // Déclaré par Mohamed, appelé par Abdelouafi, implémenté par Soufiane
 public interface EcouteurTicket {

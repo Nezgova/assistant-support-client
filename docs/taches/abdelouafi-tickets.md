@@ -25,7 +25,7 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 
 ### 2. Pages des tickets (branche `feature/ticket-pages`)
 
-- [ ] Employé : création à partir du brouillon, liste de ses tickets, confirmation ou refus
+- [ ] Employé : création à partir du brouillon de `BrouillonService` (Soufiane), liste de ses tickets, confirmation ou refus
 - [ ] Technicien : ses tickets, changement de statut, solution
 - [ ] Manager : file des tickets `NOUVEAU`, priorité proposée modifiable, choix du technicien avec sa charge actuelle
 - [ ] Détail du ticket avec historique et conversation d'origine

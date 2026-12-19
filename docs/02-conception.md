@@ -266,6 +266,7 @@ sequenceDiagram
     participant A as AssistantService
     participant B as RechercheArticles
     participant C as ClientIA
+    participant R as BrouillonService
     participant T as TicketService
     E->>W: décrit son problème
     W->>A: repondre(conversationId, texte, utilisateur)
@@ -283,8 +284,8 @@ sequenceDiagram
     alt problème résolu
         E->>A: marquerResolue(conversationId, utilisateur)
     else problème non résolu
-        E->>A: proposerBrouillon(conversationId, utilisateur)
-        A-->>E: formulaire prérempli
+        E->>R: proposerBrouillon(conversationId, utilisateur)
+        R-->>E: formulaire prérempli
         E->>T: creer(demande, utilisateur)
         T->>T: vérifie RG-02 et RG-03, calcule la priorité
         T-->>E: ticket NOUVEAU, conversation ESCALADEE

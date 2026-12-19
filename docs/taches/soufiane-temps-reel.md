@@ -1,6 +1,6 @@
 # Soufiane : comptes, temps réel et pilotage
 
-**Nom :** AIT OUCHN Soufiane · **Packages :** `compte`, `tempsreel`, `pilotage`
+**Nom :** AIT OUCHN Soufiane · **Packages :** `compte`, `tempsreel`, `pilotage`, `brouillon`
 
 ## À lire avant de commencer (vous ou votre agent)
 
@@ -45,6 +45,17 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 - [ ] Export CSV, avec les mêmes filtres que la liste
 
 **Terminé quand** les chiffres affichés correspondent à ceux calculés à la main sur les données de démonstration.
+
+### 5. Ticket prérempli (branche `feature/brouillon`)
+
+- [ ] `BrouillonServiceImpl` : lire la conversation, après avoir vérifié qu'elle appartient à l'employé
+- [ ] Demander un JSON à `ClientIA` : titre, description, catégorie, impact
+- [ ] Vérifier le JSON : champs présents, catégorie existante, impact valide
+- [ ] Si l'IA échoue ou si le JSON est invalide, faire le brouillon avec les messages de l'employé
+
+**Terminé quand** le formulaire de ticket est prérempli après une conversation, même sans Internet.
+
+Mohamed fournit `ClientIA`. Commencez avec `ClientIASimule`, sans attendre la vraie API.
 
 ## Points d'attention
 

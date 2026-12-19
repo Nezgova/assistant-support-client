@@ -6,9 +6,9 @@ Chacun code une partie complète, de la base à l'écran. Tout le monde pratique
 
 | Membre | Partie | Contenu | Fichier |
 |---|---|---|---|
-| **NEZHARI Mohamed** (chef de projet) | Socle, chatbot et API d'IA | Projet Maven, entités JPA, recherche d'articles, chatbot, appel à l'API, brouillon de ticket | [mohamed-assistant.md](taches/mohamed-assistant.md) |
+| **NEZHARI Mohamed** (chef de projet) | Socle, chatbot et API d'IA | Projet Maven, entités JPA, recherche d'articles, chatbot, appel à l'API d'IA | [mohamed-assistant.md](taches/mohamed-assistant.md) |
 | **ER-RAQUI Abdelouafi** | Tickets et connaissances | Priorité, cycle de vie du ticket, affectation, filtres, gestion des articles | [abdelouafi-tickets.md](taches/abdelouafi-tickets.md) |
-| **AIT OUCHN Soufiane** | Comptes, temps réel et pilotage | Connexion, rôles, mise en page, discussion en direct, tableau de bord, export | [soufiane-temps-reel.md](taches/soufiane-temps-reel.md) |
+| **AIT OUCHN Soufiane** | Comptes, temps réel et pilotage | Connexion, rôles, mise en page, discussion en direct, tableau de bord, export, ticket prérempli | [soufiane-temps-reel.md](taches/soufiane-temps-reel.md) |
 
 ## Calendrier
 
@@ -20,7 +20,7 @@ Les semaines sont celles de la feuille de route officielle.
 | **2. Conception** (9 au 15 nov.) | Relit la séquence de l'assistant | Relit le modèle de données | Relit les maquettes |
 | **3. Données et métier** (16 au 22 nov.) | Socle, entités, `RechercheArticles`, `ClientIASimule` | `TicketService`, priorité, `ArticleService` | `UtilisateurService`, hash, catégories |
 | **4. Interface** (23 au 29 nov.) | Page du chatbot | Pages des tickets et des articles | Connexion, filtre, mise en page commune |
-| **5. Avancé** (30 nov. au 6 déc.) | `ClientIAHttp`, brouillon de ticket | Recherche et filtres, historique | WebSocket des tickets, tableau de bord, export |
+| **5. Avancé** (30 nov. au 6 déc.) | `ClientIAHttp`, réglage des réponses | Recherche et filtres, historique | WebSocket des tickets, tableau de bord, export, ticket prérempli |
 | **6. Finalisation** (7 au 13 déc.) | Assemblage, README, rapport | Tests de bout en bout, articles de démonstration | Ergonomie, support de présentation |
 
 ## Ordre de départ
