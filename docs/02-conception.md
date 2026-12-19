@@ -9,47 +9,11 @@
 7. [Modèle de données](#7-modèle-de-données)
 8. [Maquettes](#8-maquettes)
 
-Les diagrammes sont aussi disponibles en PNG dans [diagrammes/](diagrammes/), pour le rapport.
+Les diagrammes sont faits avec PlantUML. Le dossier [diagrammes/](diagrammes/) contient les sources `.puml` et les images PNG pour le rapport.
 
 ## 1. Cas d'utilisation
 
-```mermaid
-%% nom: 01-cas-utilisation
-flowchart LR
-    E["👤 Employé"]
-    T["👤 Technicien"]
-    M["👤 Manager"]
-    IA["⚙️ API d'IA"]
-    subgraph S["Assistant de support client"]
-        U1(["Discuter avec l'assistant"])
-        U2(["Chercher dans la base de connaissances"])
-        U3(["Créer un ticket"])
-        U4(["Suivre ses tickets"])
-        U5(["Confirmer ou refuser la résolution"])
-        U6(["Discuter en temps réel sur un ticket"])
-        U7(["Traiter un ticket"])
-        U8(["Gérer les articles"])
-        U9(["Valider la priorité et affecter"])
-        U10(["Consulter le tableau de bord"])
-        U11(["Exporter les tickets"])
-        U12(["Gérer les comptes et catégories"])
-    end
-    E --- U1
-    E --- U4
-    E --- U5
-    E --- U6
-    T --- U6
-    T --- U7
-    T --- U8
-    M --- U8
-    M --- U9
-    M --- U10
-    M --- U11
-    M --- U12
-    U1 --- IA
-    U1 -. "«include»" .-> U2
-    U3 -. "«extend»" .-> U1
-```
+![01-cas-utilisation](diagrammes/01-cas-utilisation.png)
 
 Tous les cas d'utilisation exigent une connexion. « Créer un ticket » **étend** « Discuter avec l'assistant » : le ticket n'est possible qu'à partir d'une conversation.
 
@@ -124,103 +88,7 @@ Sources : [InvGate, ITIL Priority Matrix](https://blog.invgate.com/itil-priority
 
 ## 4. Diagramme de classes
 
-```mermaid
-%% nom: 02-classes
-classDiagram
-    direction LR
-    class Utilisateur {
-        -Long id
-        -String nom
-        -String prenom
-        -String email
-        -String motDePasseHash
-        -Role role
-        -String service
-        -boolean actif
-        -LocalDateTime dateCreation
-        +nomComplet() String
-    }
-    class Categorie {
-        -Long id
-        -String libelle
-        -String description
-        -Urgence urgenceDefaut
-        -boolean active
-    }
-    class Article {
-        -Long id
-        -String titre
-        -String probleme
-        -String solution
-        -String motsCles
-        -StatutArticle statut
-        -int nbUtile
-        -int nbInutile
-        -LocalDateTime dateCreation
-        -LocalDateTime dateModification
-        +publier() void
-    }
-    class Conversation {
-        -Long id
-        -StatutConversation statut
-        -LocalDateTime dateDebut
-        -LocalDateTime dateFin
-        +aUneReponse() boolean
-        +terminer(StatutConversation) void
-    }
-    class MessageChat {
-        -Long id
-        -Emetteur emetteur
-        -String contenu
-        -LocalDateTime dateEnvoi
-    }
-    class Ticket {
-        -Long id
-        -String titre
-        -String description
-        -StatutTicket statut
-        -Impact impact
-        -Urgence urgence
-        -Priorite prioriteProposee
-        -Priorite priorite
-        -String solution
-        -LocalDateTime dateCreation
-        -LocalDateTime dateAssignation
-        -LocalDateTime dateEcheance
-        -LocalDateTime dateResolution
-        -LocalDateTime dateCloture
-        -int version
-        +affecter(Utilisateur, Priorite) void
-        +changerStatut(StatutTicket) void
-        +resoudre(String) void
-        +estEnRetard() boolean
-    }
-    class MessageTicket {
-        -Long id
-        -String contenu
-        -LocalDateTime dateEnvoi
-    }
-    class HistoriqueTicket {
-        -Long id
-        -ActionTicket action
-        -String ancienneValeur
-        -String nouvelleValeur
-        -LocalDateTime dateAction
-    }
-    Utilisateur "1" <-- "0..*" Conversation : ouvre
-    Conversation "1" *-- "0..*" MessageChat : contient
-    MessageChat "0..*" --> "0..*" Article : cite
-    Conversation "1" <-- "0..1" Ticket : génère
-    Categorie "1" <-- "0..*" Article : classe
-    Categorie "1" <-- "0..*" Ticket : classe
-    Utilisateur "1" <-- "0..*" Article : rédige
-    Utilisateur "1" <-- "0..*" Ticket : demande
-    Utilisateur "0..1" <-- "0..*" Ticket : traite
-    Ticket "1" *-- "0..*" MessageTicket : contient
-    Ticket "1" *-- "1..*" HistoriqueTicket : trace
-    Utilisateur "1" <-- "0..*" MessageTicket : écrit
-    Utilisateur "1" <-- "0..*" HistoriqueTicket : effectue
-```
+![02-classes](diagrammes/02-classes.png)
 
 | Énumération | Valeurs |
 |---|---|
@@ -236,21 +104,7 @@ classDiagram
 
 ## 5. Cycle de vie d'un ticket
 
-```mermaid
-%% nom: 03-etats-ticket
-stateDiagram-v2
-    [*] --> NOUVEAU : l'employé crée le ticket
-    NOUVEAU --> ASSIGNE : le manager affecte
-    NOUVEAU --> ANNULE : annulation
-    ASSIGNE --> EN_COURS : le technicien commence
-    EN_COURS --> EN_ATTENTE : question à l'employé
-    EN_ATTENTE --> EN_COURS : reprise
-    EN_COURS --> RESOLU : solution saisie
-    RESOLU --> EN_COURS : l'employé refuse
-    RESOLU --> CLOTURE : l'employé confirme
-    CLOTURE --> [*]
-    ANNULE --> [*]
-```
+![03-etats-ticket](diagrammes/03-etats-ticket.png)
 
 Le manager peut aussi réaffecter un ticket `ASSIGNE`, `EN_COURS` ou `EN_ATTENTE` : il revient alors à `ASSIGNE`. Toute autre transition est refusée.
 
@@ -258,68 +112,11 @@ Le manager peut aussi réaffecter un ticket `ASSIGNE`, `EN_COURS` ou `EN_ATTENTE
 
 ### De la question au ticket
 
-```mermaid
-%% nom: 04-sequence-assistant
-sequenceDiagram
-    actor E as Employé
-    participant W as AssistantEndpoint
-    participant A as AssistantService
-    participant B as RechercheArticles
-    participant C as ClientIA
-    participant R as BrouillonService
-    participant T as TicketService
-    E->>W: décrit son problème
-    W->>A: repondre(conversationId, texte, utilisateur)
-    A->>B: rechercher(texte, 3)
-    B-->>A: articles proches
-    A->>C: generer(consigne avec articles, messages)
-    alt l'IA répond
-        C-->>A: réponse
-    else erreur ou délai dépassé
-        C-->>A: IAException
-        A->>A: réponse de secours avec les articles
-    end
-    A-->>W: réponse et articles cités
-    W-->>E: affiche la réponse
-    alt problème résolu
-        E->>A: marquerResolue(conversationId, utilisateur)
-    else problème non résolu
-        E->>R: proposerBrouillon(conversationId, utilisateur)
-        R-->>E: formulaire prérempli
-        E->>T: creer(demande, utilisateur)
-        T->>T: vérifie RG-02 et RG-03, calcule la priorité
-        T-->>E: ticket NOUVEAU, conversation ESCALADEE
-    end
-```
+![04-sequence-assistant](diagrammes/04-sequence-assistant.png)
 
 ### De l'affectation à la résolution
 
-```mermaid
-%% nom: 05-sequence-affectation
-sequenceDiagram
-    actor M as Manager
-    actor T as Technicien
-    actor E as Employé
-    participant S as TicketService
-    participant D as Base de données
-    participant W as TicketEndpoint
-    M->>S: affecter(ticketId, technicienId, priorite, manager)
-    S->>D: ticket ASSIGNE et historique
-    S->>W: évènement ASSIGNATION
-    W-->>T: notification
-    W-->>E: nouveau statut
-    T->>S: changerStatut(EN_COURS)
-    S->>D: statut et historique
-    T->>W: message à l'employé
-    W->>D: enregistre le message
-    W-->>E: affiche le message
-    T->>S: resoudre(ticketId, solution)
-    S->>D: statut RESOLU et historique
-    S->>W: évènement CHANGEMENT_STATUT
-    W-->>E: demande de confirmation
-    E->>S: confirmer(ticketId)
-    S->>D: statut CLOTURE et historique
-```
+![05-sequence-traitement](diagrammes/05-sequence-traitement.png)
 
 ## 7. Modèle de données
 
@@ -327,44 +124,7 @@ sequenceDiagram
 
 Les entités sont en rectangle, les associations en ovale.
 
-```mermaid
-%% nom: 06-mcd
-flowchart LR
-    U["UTILISATEUR<br/>id, nom, prénom, email, hash,<br/>rôle, service, actif"]
-    CA["CATEGORIE<br/>id, libellé, urgence par défaut"]
-    AR["ARTICLE<br/>id, titre, problème, solution,<br/>mots-clés, statut, votes"]
-    CO["CONVERSATION<br/>id, statut, dates"]
-    MC["MESSAGE_CHAT<br/>id, émetteur, contenu, date"]
-    TI["TICKET<br/>id, titre, description, statut,<br/>impact, urgence, priorités, dates"]
-    MT["MESSAGE_TICKET<br/>id, contenu, date"]
-    HI["HISTORIQUE<br/>id, action, valeurs, date"]
-    ouvrir([OUVRIR])
-    contenir([CONTENIR])
-    citer([CITER])
-    generer([GENERER])
-    rediger([REDIGER])
-    classerA([CLASSER_ARTICLE])
-    classerT([CLASSER_TICKET])
-    demander([DEMANDER])
-    traiter([TRAITER])
-    discuter([DISCUTER])
-    ecrire([ECRIRE])
-    tracer([TRACER])
-    effectuer([EFFECTUER])
-    U ---|"0,n"| ouvrir ---|"1,1"| CO
-    CO ---|"0,n"| contenir ---|"1,1"| MC
-    MC ---|"0,n"| citer ---|"0,n"| AR
-    CO ---|"0,1"| generer ---|"1,1"| TI
-    U ---|"0,n"| rediger ---|"1,1"| AR
-    CA ---|"0,n"| classerA ---|"1,1"| AR
-    CA ---|"0,n"| classerT ---|"1,1"| TI
-    U ---|"0,n"| demander ---|"1,1"| TI
-    U ---|"0,n"| traiter ---|"0,1"| TI
-    TI ---|"0,n"| discuter ---|"1,1"| MT
-    U ---|"0,n"| ecrire ---|"1,1"| MT
-    TI ---|"1,n"| tracer ---|"1,1"| HI
-    U ---|"0,n"| effectuer ---|"1,1"| HI
-```
+![06-mcd](diagrammes/06-mcd.png)
 
 ### MLD
 
@@ -372,7 +132,7 @@ Clé primaire en **gras**, clé étrangère précédée de `#`.
 
 - utilisateur (**id**, nom, prenom, email, mot_de_passe_hash, role, service, actif, date_creation)
 - categorie (**id**, libelle, description, urgence_defaut, active)
-- article (**id**, titre, probleme, solution, mots_cles, statut, nb_utile, nb_inutile, #categorie_id, #auteur_id, date_creation, date_modification)
+- article (**id**, titre, probleme, solution, mots_cles, statut, #categorie_id, #auteur_id, date_creation, date_modification)
 - conversation (**id**, #utilisateur_id, statut, date_debut, date_fin)
 - message_chat (**id**, #conversation_id, emetteur, contenu, date_envoi)
 - message_article (**#message_id, #article_id**)
@@ -384,16 +144,18 @@ Clé primaire en **gras**, clé étrangère précédée de `#`.
 
 `ticket.demandeur_id` répète l'utilisateur de la conversation. C'est une redondance voulue, qui évite une jointure à chaque liste de tickets. `TicketService` garantit que les deux valeurs sont égales.
 
-Scripts : [01-schema.sql](../sql/01-schema.sql) et [02-donnees.sql](../sql/02-donnees.sql).
+Scripts : [V1__schema.sql](../src/main/resources/db/migration/V1__schema.sql) et [V2__donnees_demo.sql](../src/main/resources/db/migration/V2__donnees_demo.sql). Flyway les exécute au démarrage.
 
 ## 8. Maquettes
 
-Source : [maquettes.html](maquettes/maquettes.html).
+Les maquettes utilisent le vrai thème de Neo. Le HTML de chaque écran se trouve dans [maquettes.html](maquettes/maquettes.html), prêt à copier dans une JSP.
 
-| Écran | Acteur |
+**Couleurs :** bleu marine `#11264a` et beige `#e8dcc6`. Le logo est le pavillon maritime de la lettre N, comme Neo.
+
+| Connexion | Assistant |
 |---|---|
-| ![Assistant](maquettes/1-assistant.png) | Employé : discuter avec l'assistant |
-| ![Création du ticket](maquettes/2-creation-ticket.png) | Employé : créer un ticket prérempli |
-| ![Affectation](maquettes/3-affectation.png) | Manager : valider la priorité et affecter |
-| ![Traitement](maquettes/4-traitement.png) | Technicien : traiter et discuter |
-| ![Tableau de bord](maquettes/5-tableau-de-bord.png) | Manager : suivre l'activité |
+| ![Connexion](maquettes/1-connexion.png) | ![Assistant](maquettes/2-assistant.png) |
+| **Créer un ticket (employé)** | **Affecter (manager)** |
+| ![Créer un ticket](maquettes/3-creation-ticket.png) | ![Affecter](maquettes/4-affectation.png) |
+| **Traiter (technicien)** | **Tableau de bord (manager)** |
+| ![Traiter](maquettes/5-traitement.png) | ![Tableau de bord](maquettes/6-tableau-de-bord.png) |

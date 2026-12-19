@@ -9,6 +9,6 @@ out/
 .classpath
 .project
 *.log
-.env
+config-local.properties
 .DS_Store
 Thumbs.db

@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+hide empty description
+state NOUVEAU #f6f0e5
+state CLOTURE #dff0e7
+state ANNULE #e9ecf1
+[*] --> NOUVEAU : l'employé crée le ticket
+NOUVEAU --> ASSIGNE : le manager affecte
+NOUVEAU --> ANNULE : annulation
+ASSIGNE --> EN_COURS : le technicien commence
+EN_COURS --> EN_ATTENTE : question à l'employé
+EN_ATTENTE --> EN_COURS : reprise
+EN_COURS --> RESOLU : solution saisie
+RESOLU --> EN_COURS : l'employé refuse
+RESOLU --> CLOTURE : l'employé confirme
+CLOTURE --> [*]
+ANNULE --> [*]
+@enduml

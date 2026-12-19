@@ -1,0 +1,32 @@
+@startuml
+!include style.iuml
+actor "Employé" as E
+participant AssistantEndpoint as W
+participant AssistantService as A
+participant RechercheArticles as B
+participant ClientIA as C
+participant BrouillonService as R
+participant TicketService as T
+E -> W : décrit son problème
+W -> A : repondre(conversationId, texte, utilisateur)
+A -> B : rechercher(texte)
+B --> A : 3 articles au maximum
+A -> C : generer(consigne avec articles, messages)
+alt l'IA répond
+  C --> A : réponse
+else erreur ou plus de 20 secondes
+  C --> A : IAException
+  A -> A : réponse de secours avec les articles
+end
+A --> W : MessageChat et articles cités
+W --> E : affiche la réponse
+alt problème résolu
+  E -> A : marquerResolue(conversationId, utilisateur)
+else problème non résolu
+  E -> R : proposer(conversationId, utilisateur)
+  R --> E : formulaire prérempli
+  E -> T : creer(ticket, travailBloque, utilisateur)
+  T -> T : vérifie RG-02 et RG-03,\ncalcule la priorité
+  T --> E : ticket NOUVEAU, conversation ESCALADEE
+end
+@enduml

@@ -14,8 +14,11 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | D-06 | 19/12/2026 | Une seule application en couches | Microservices | Taille du projet et de l'équipe |
 | D-07 | 19/12/2026 | API d'IA derrière l'interface `ClientIA` | Appel direct dans le service | Changer de fournisseur et tester sans réseau |
 | D-08 | 19/12/2026 | Recherche d'articles avec `FULLTEXT` | Base vectorielle | Suffisant pour quelques dizaines d'articles, rien à installer |
-
-**À décider :** fournisseur de l'API d'IA (Mohamed).
+| D-09 | 19/12/2026 | API Gemini | Autres API d'IA | Offre gratuite, et déjà utilisée par un membre |
+| D-10 | 19/12/2026 | Flyway pour partager la base | Envoyer un fichier SQL à la main | Chaque poste se met à jour au démarrage, sans oubli |
+| D-11 | 19/12/2026 | Travail direct sur `main` | Pull Requests | Trois personnes, deux jours, et des packages séparés |
+| D-12 | 19/12/2026 | Tomcat lancé par Maven | Tomcat installé sur chaque poste | Une seule commande, et la même version pour tous |
+| D-13 | 19/12/2026 | Thème bleu marine et beige | Bibliothèque comme Bootstrap | Interface professionnelle et personnelle, en un seul fichier CSS |
 
 ## 2. Problèmes et solutions
 
@@ -23,7 +26,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 
 - **Date :** 19/12/2026
 - **Problème :** XAMPP fournit Tomcat 8.5, qui utilise `javax.*`. Jakarta EE 10 utilise `jakarta.*`.
-- **Solution :** installer Tomcat 10.1 à part. XAMPP sert seulement pour la base.
+- **Solution :** Maven télécharge et lance Tomcat 10.1. XAMPP sert seulement pour la base.
 - **Leçon :** vérifier la version du serveur avant de choisir les bibliothèques.
 
 ### P-02 : MariaDB au lieu de MySQL
@@ -39,6 +42,22 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Problème :** « mon imprimante ne marche pas » renvoie le bon article (score 1,56), mais aussi ceux sur le Wi-Fi et le VPN (score 0,14). Les mots « ne » et « pas » sont pris en compte.
 - **Solution prévue :** retirer les mots vides français et ignorer les scores faibles (Mohamed).
 - **Leçon :** tester la recherche avec de vraies phrases.
+
+### P-04 : Hibernate refuse les énumérations
+
+- **Date :** 19/12/2026
+- **Problème :** Neo ne démarrait pas. Message : `wrong column type encountered in column [statut] in table [article]; found [varchar], but expecting [enum]`.
+- **Cause :** avec MySQL, Hibernate 6.4 enregistre les énumérations Java dans le type `ENUM` de la base. Nos colonnes sont en `VARCHAR`.
+- **Solution :** passer à Hibernate 6.6 et régler `hibernate.type.prefer_native_enum_types` sur `false`.
+- **Leçon :** le mode `validate` signale l'erreur dès le démarrage, et non pendant l'utilisation.
+
+### P-05 : Maven ne trouve pas Java
+
+- **Date :** 19/12/2026
+- **Membre :** Mohamed
+- **Problème :** `The JAVA_HOME environment variable is not defined correctly`, alors que Java fonctionne.
+- **Cause :** `JAVA_HOME` pointait vers un JDK désinstallé.
+- **Solution :** faire pointer `JAVA_HOME` vers le JDK installé.
 
 ### Modèle à copier
 
@@ -58,6 +77,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | Date | Membre | Travail réalisé |
 |---|---|---|
 | 19/12/2026 | Équipe, avec un agent d'IA | Fiche projet, conception, script SQL, architecture, maquettes et répartition |
+| 19/12/2026 | Équipe, avec un agent d'IA | Base du projet : Maven, Hibernate, Flyway, entités, thème. Diagrammes refaits avec PlantUML |
 
 ## 4. Plan du rapport
 
@@ -69,6 +89,6 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 4. Architecture et choix techniques | [Architecture](03-architecture.md) et décisions ci-dessus |
 | 5. Réalisation | Captures d'écran, à ajouter |
 | 6. Tests | Résultats, à ajouter |
-| 7. Organisation de l'équipe | [Répartition](04-repartition.md) |
+| 7. Organisation de l'équipe | [Plan](04-plan.md) et [Kanban](../KANBAN.md) |
 | 8. Problèmes rencontrés | Section 2 ci-dessus |
 | 9. Conclusion et améliorations | À rédiger |

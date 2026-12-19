@@ -1,0 +1,164 @@
+/* Thème de Neo : bleu marine et beige.
+   Utilisez ces classes dans toutes les pages. Exemples dans docs/maquettes/maquettes.html */
+
+@font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("schibsted-grotesk.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+/* Les couleurs sont définies une seule fois ici. */
+:root {
+    --marine: #11264a;
+    --marine-fonce: #0b1a35;
+    --marine-moyen: #1f4a85;
+    --marine-clair: #e6ecf5;
+    --beige: #e8dcc6;
+    --beige-clair: #f6f0e5;
+    --laiton: #8f6a2b;
+    --fond: #fbfcfd;
+    --texte: #1a2438;
+    --texte-doux: #56617a;
+    --trait: #d5dbe5;
+    --rouge: #a3262b;
+    --rouge-clair: #f9e3e1;
+    --vert: #1d6b4a;
+    --vert-clair: #dff0e7;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font: 16px/1.5 "Schibsted Grotesk", "Segoe UI", sans-serif;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: 30px; font-weight: 750; }
+h2 { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
+p { margin: 0 0 14px; max-width: 68ch; }
+a { color: var(--marine-moyen); }
+:focus-visible { outline: 3px solid var(--laiton); outline-offset: 2px; }
+
+/* Structure : menu à gauche, page à droite */
+.cadre { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+.menu {
+    background: var(--marine);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 0 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.marque { display: flex; align-items: center; gap: 12px; padding: 0 24px 30px; color: #fff; text-decoration: none; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+.marque img { width: 34px; height: 34px; display: block; }
+.menu nav a { display: block; padding: 11px 24px; color: #d3dcec; text-decoration: none; }
+.menu nav a:hover { color: #fff; background: var(--marine-fonce); }
+.menu nav a.actif { background: var(--beige); color: var(--marine); font-weight: 700; }
+.menu .compte { margin-top: auto; padding: 18px 24px 0; border-top: 1px solid #2d4470; font-size: 14px; color: #d3dcec; }
+.menu .compte strong { display: block; color: #fff; font-size: 16px; }
+.menu .compte button { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--beige); font: inherit; text-decoration: underline; cursor: pointer; }
+.titre { background: var(--beige-clair); border-bottom: 1px solid var(--beige); padding: 28px 40px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.contenu { padding: 32px 40px 48px; }
+.deux-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; align-items: start; }
+
+/* Boutons */
+.bouton {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--marine);
+    border-radius: 6px;
+    background: var(--marine);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bouton:hover { background: var(--marine-moyen); border-color: var(--marine-moyen); }
+.bouton.secondaire { background: transparent; color: var(--marine); }
+.bouton.secondaire:hover { background: var(--marine-clair); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Formulaires */
+.champ { display: block; margin-bottom: 18px; }
+.champ > span { display: block; margin-bottom: 5px; font-weight: 650; }
+.champ input, .champ select, .champ textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #8793aa;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--texte);
+    font: inherit;
+}
+.champ textarea { min-height: 104px; resize: vertical; }
+.case { display: flex; gap: 9px; align-items: center; margin-bottom: 22px; }
+
+/* Tableaux */
+.tableau { width: 100%; border-collapse: collapse; }
+.tableau th { text-align: left; padding: 10px 12px; font-size: 14px; color: var(--texte-doux); border-bottom: 2px solid var(--marine); }
+.tableau td { padding: 14px 12px; border-bottom: 1px solid var(--trait); }
+.tableau tr.choisi td { background: var(--beige-clair); }
+.defile { overflow-x: auto; }
+
+/* Étiquettes : class="etiquette CRITIQUE", class="etiquette EN_COURS"... */
+.etiquette { display: inline-block; padding: 2px 10px; border-radius: 4px; background: #e9ecf1; color: #3d475c; font-size: 14px; font-weight: 650; white-space: nowrap; }
+.etiquette.CRITIQUE, .etiquette.retard { background: var(--rouge); color: #fff; }
+.etiquette.HAUTE { background: var(--rouge-clair); color: var(--rouge); }
+.etiquette.MOYENNE { background: var(--beige); color: #5c4216; }
+.etiquette.NOUVEAU, .etiquette.ASSIGNE, .etiquette.EN_COURS { background: var(--marine-clair); color: var(--marine-moyen); }
+.etiquette.RESOLU, .etiquette.CLOTURE { background: var(--vert-clair); color: var(--vert); }
+
+/* Encadré et messages */
+.encadre { background: var(--beige-clair); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+.message { padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; background: var(--vert-clair); color: var(--vert); }
+.message.erreur { background: var(--rouge-clair); color: var(--rouge); }
+.doux { color: var(--texte-doux); font-size: 15px; }
+
+/* Discussion : chatbot et tickets */
+.discussion { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.bulle { max-width: min(560px, 82%); padding: 12px 16px; border-radius: 4px 14px 14px 14px; background: var(--marine-clair); white-space: pre-line; overflow-wrap: anywhere; }
+.bulle.moi { align-self: flex-end; border-radius: 14px 4px 14px 14px; background: var(--marine); color: #fff; }
+.saisie { display: flex; gap: 10px; }
+.saisie input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #8793aa; border-radius: 6px; font: inherit; }
+
+/* Tableau de bord */
+.chiffres { display: flex; flex-wrap: wrap; margin-bottom: 36px; border-top: 2px solid var(--marine); border-bottom: 1px solid var(--trait); }
+.chiffres div { flex: 1 1 150px; padding: 16px 20px 18px 0; }
+.chiffres strong { display: block; font-size: 38px; line-height: 1.1; font-weight: 750; font-variant-numeric: tabular-nums; }
+.barre { display: grid; grid-template-columns: 150px 1fr 32px; gap: 12px; align-items: center; margin-bottom: 12px; }
+.barre i { display: block; height: 16px; background: var(--marine-moyen); border-radius: 0 3px 3px 0; }
+
+/* Page de connexion */
+.entree { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+.entree .couverture {
+    background: var(--marine) conic-gradient(var(--marine-fonce) 25%, transparent 0 50%, var(--marine-fonce) 0 75%, transparent 0) 0 0 / 50vh 50vh;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 56px;
+}
+.entree .couverture h1 { font-size: clamp(76px, 12vw, 168px); letter-spacing: -0.055em; line-height: 0.85; margin-bottom: 26px; color: var(--beige); }
+.entree .couverture p { font-size: 21px; max-width: 32ch; margin: 0; }
+.entree .formulaire { align-self: center; padding: 48px 56px; max-width: 520px; width: 100%; }
+.entree .formulaire h2 { font-size: 27px; }
+
+@media (max-width: 820px) {
+    .cadre, .entree, .deux-colonnes { grid-template-columns: minmax(0, 1fr); }
+    .cadre { grid-template-rows: auto 1fr; }
+    .entree { grid-template-rows: auto 1fr; }
+    .entree .formulaire { align-self: start; }
+    .menu { position: static; height: auto; padding: 16px 0; }
+    .marque { padding-bottom: 12px; }
+    .menu nav { display: flex; overflow-x: auto; }
+    .menu nav a { white-space: nowrap; padding: 10px 16px; }
+    .menu .compte { border: 0; padding-top: 12px; }
+    .titre, .contenu { padding-left: 20px; padding-right: 20px; }
+    .entree .couverture { padding: 40px 24px; }
+    .entree .formulaire { padding: 32px 24px; }
+}

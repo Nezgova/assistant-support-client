@@ -1,0 +1,34 @@
+' Couleurs de Neo, partagées par tous les diagrammes
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontColor #1a2438
+skinparam ArrowColor #1f4a85
+skinparam roundCorner 8
+skinparam {
+  ClassBackgroundColor #ffffff
+  ClassHeaderBackgroundColor #e8dcc6
+  ClassBorderColor #11264a
+  ActorBackgroundColor #e8dcc6
+  ActorBorderColor #11264a
+  UsecaseBackgroundColor #ffffff
+  UsecaseBorderColor #1f4a85
+  RectangleBackgroundColor #f6f0e5
+  RectangleBorderColor #11264a
+  StateBackgroundColor #e6ecf5
+  StateBorderColor #11264a
+  StateStartColor #11264a
+  StateEndColor #11264a
+  ParticipantBackgroundColor #e6ecf5
+  ParticipantBorderColor #11264a
+  DatabaseBackgroundColor #e8dcc6
+  DatabaseBorderColor #11264a
+  SequenceLifeLineBorderColor #8793aa
+  SequenceGroupBackgroundColor #e8dcc6
+  SequenceGroupBorderColor #8f6a2b
+  ComponentBackgroundColor #ffffff
+  ComponentBorderColor #1f4a85
+  PackageBorderColor #11264a
+  PackageBackgroundColor #f6f0e5
+}

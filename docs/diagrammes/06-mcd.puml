@@ -1,0 +1,88 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 45
+hide circle
+hide methods
+hide empty members
+skinparam UsecaseBackgroundColor #e6ecf5
+allowmixing
+class UTILISATEUR {
+  <u>id
+  nom, prénom, email
+  mot de passe haché
+  rôle, service, actif
+}
+class CATEGORIE {
+  <u>id
+  libellé
+  urgence par défaut
+}
+class ARTICLE {
+  <u>id
+  titre, problème
+  solution, mots-clés
+  statut
+}
+class CONVERSATION {
+  <u>id
+  statut, dates
+}
+class MESSAGE_CHAT {
+  <u>id
+  émetteur, contenu, date
+}
+class TICKET {
+  <u>id
+  titre, description
+  statut, impact, urgence
+  priorités, solution, dates
+}
+class MESSAGE_TICKET {
+  <u>id
+  contenu, date
+}
+class HISTORIQUE_TICKET {
+  <u>id
+  action, valeurs, date
+}
+usecase OUVRIR
+usecase CONTENIR
+usecase CITER
+usecase GENERER
+usecase REDIGER
+usecase "CLASSER\nARTICLE" as CA
+usecase "CLASSER\nTICKET" as CT
+usecase DEMANDER
+usecase TRAITER
+usecase DISCUTER
+usecase ECRIRE
+usecase TRACER
+usecase EFFECTUER
+UTILISATEUR "0,n" -- OUVRIR
+OUVRIR -- "1,1" CONVERSATION
+CONVERSATION "0,n" -- CONTENIR
+CONTENIR -- "1,1" MESSAGE_CHAT
+MESSAGE_CHAT "0,n" -- CITER
+CITER -- "0,n" ARTICLE
+CONVERSATION "0,1" -- GENERER
+GENERER -- "1,1" TICKET
+UTILISATEUR "0,n" -- REDIGER
+REDIGER -- "1,1" ARTICLE
+CATEGORIE "0,n" -- CA
+CA -- "1,1" ARTICLE
+CATEGORIE "0,n" -- CT
+CT -- "1,1" TICKET
+UTILISATEUR "0,n" -- DEMANDER
+DEMANDER -- TICKET : 1,1
+UTILISATEUR "0,n" -- TRAITER
+TRAITER -- TICKET : 0,1
+TICKET "0,n" -- DISCUTER
+DISCUTER -- "1,1" MESSAGE_TICKET
+UTILISATEUR "0,n" -- ECRIRE
+ECRIRE -- "1,1" MESSAGE_TICKET
+TICKET "1,n" -- TRACER
+TRACER -- "1,1" HISTORIQUE_TICKET
+UTILISATEUR "0,n" -- EFFECTUER
+EFFECTUER -- "1,1" HISTORIQUE_TICKET
+@enduml

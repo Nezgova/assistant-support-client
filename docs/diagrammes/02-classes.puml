@@ -1,0 +1,89 @@
+@startuml
+!include style.iuml
+hide empty members
+skinparam classAttributeIconSize 0
+class Utilisateur {
+  - id : Long
+  - nom : String
+  - prenom : String
+  - email : String
+  - motDePasseHash : String
+  - role : Role
+  - service : String
+  - actif : boolean
+  - dateCreation : LocalDateTime
+  + getNomComplet() : String
+}
+class Categorie {
+  - id : Long
+  - libelle : String
+  - description : String
+  - urgenceDefaut : Urgence
+  - active : boolean
+}
+class Article {
+  - id : Long
+  - titre : String
+  - probleme : String
+  - solution : String
+  - motsCles : String
+  - statut : StatutArticle
+  - dateCreation : LocalDateTime
+  - dateModification : LocalDateTime
+}
+class Conversation {
+  - id : Long
+  - statut : StatutConversation
+  - dateDebut : LocalDateTime
+  - dateFin : LocalDateTime
+}
+class MessageChat {
+  - id : Long
+  - emetteur : Emetteur
+  - contenu : String
+  - dateEnvoi : LocalDateTime
+}
+class Ticket {
+  - id : Long
+  - titre : String
+  - description : String
+  - statut : StatutTicket
+  - impact : Impact
+  - urgence : Urgence
+  - prioriteProposee : Priorite
+  - priorite : Priorite
+  - solution : String
+  - dateCreation : LocalDateTime
+  - dateAssignation : LocalDateTime
+  - dateEcheance : LocalDateTime
+  - dateResolution : LocalDateTime
+  - dateCloture : LocalDateTime
+  - version : int
+  + isEnRetard() : boolean
+}
+class MessageTicket {
+  - id : Long
+  - contenu : String
+  - dateEnvoi : LocalDateTime
+}
+class HistoriqueTicket {
+  - id : Long
+  - action : ActionTicket
+  - ancienneValeur : String
+  - nouvelleValeur : String
+  - dateAction : LocalDateTime
+}
+Conversation "0..*" --> "1" Utilisateur : ouverte par
+Conversation "1" *-- "0..*" MessageChat
+MessageChat "0..*" --> "0..*" Article : cite
+Article "0..*" --> "1" Categorie
+Article "0..*" --> "1" Utilisateur : auteur
+Ticket "0..1" --> "1" Conversation : vient de
+Ticket "0..*" --> "1" Categorie
+Ticket "0..*" --> "1" Utilisateur : demandeur
+Ticket "0..*" --> "0..1" Utilisateur : technicien
+Ticket "1" *-- "0..*" MessageTicket
+Ticket "1" *-- "1..*" HistoriqueTicket
+MessageTicket "0..*" --> "1" Utilisateur : auteur
+HistoriqueTicket "0..*" --> "1" Utilisateur : auteur
+@enduml

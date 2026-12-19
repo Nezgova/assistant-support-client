@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+actor "Manager" as M
+actor "Technicien" as T
+actor "Employé" as E
+participant TicketService as S
+participant TicketEndpoint as W
+database "Base" as D
+M -> S : affecter(ticketId, technicienId, priorite, manager)
+S -> D : ticket ASSIGNE, historique
+T -> S : changerStatut(ticketId, EN_COURS, technicien)
+S -> D : statut, historique
+group Discussion en temps réel (WebSocket)
+  T -> W : message
+  W -> D : enregistre le message
+  W --> E : affiche le message
+  E -> W : réponse
+  W -> D : enregistre la réponse
+  W --> T : affiche la réponse
+end
+T -> S : resoudre(ticketId, solution, technicien)
+S -> D : ticket RESOLU, historique
+E -> S : confirmer(ticketId, employe)
+S -> D : ticket CLOTURE, historique
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Employé" as E
+actor "Technicien" as T
+actor "Manager" as M
+rectangle "Neo" {
+  usecase "Discuter avec l'assistant" as U1
+  usecase "Chercher dans la base\nde connaissances" as U2
+  usecase "Créer un ticket" as U3
+  usecase "Suivre ses tickets" as U4
+  usecase "Confirmer ou refuser\nla résolution" as U5
+  usecase "Discuter sur un ticket" as U6
+  usecase "Traiter un ticket" as U7
+  usecase "Gérer les articles" as U8
+  usecase "Valider la priorité\net affecter" as U9
+  usecase "Consulter le tableau de bord" as U10
+  usecase "Exporter les tickets" as U11
+  usecase "Gérer les comptes\net les catégories" as U12
+}
+actor "API Gemini" as IA #e6ecf5
+E -- U1
+E -- U4
+E -- U5
+E -- U6
+T -- U6
+T -- U7
+T -- U8
+M -- U8
+M -- U9
+M -- U10
+M -- U11
+M -- U12
+U1 ..> U2 : <<include>>
+U1 <.. U3 : <<extend>>
+U1 -- IA
+@enduml

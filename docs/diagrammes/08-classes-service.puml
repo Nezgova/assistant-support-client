@@ -1,0 +1,48 @@
+@startuml
+!include style.iuml
+hide empty members
+skinparam classAttributeIconSize 0
+class "GenericDao<T>" as G {
+  + trouver(id : Long) : T
+  + trouverTous() : List<T>
+  + enregistrer(objet : T) : T
+}
+class TicketDao
+class ArticleDao
+class UtilisateurDao
+class ConversationDao
+G <|-- TicketDao
+G <|-- ArticleDao
+G <|-- UtilisateurDao
+G <|-- ConversationDao
+interface ClientIA {
+  + generer(consigne : String, messages : List<MessageChat>) : String
+}
+class ClientIASimule
+class ClientIAGemini
+ClientIA <|.. ClientIASimule
+ClientIA <|.. ClientIAGemini
+class AssistantService {
+  + demarrer(u : Utilisateur) : Conversation
+  + repondre(id : Long, texte : String, u : Utilisateur) : MessageChat
+  + marquerResolue(id : Long, u : Utilisateur) : void
+}
+class BrouillonService {
+  + proposer(id : Long, u : Utilisateur) : Ticket
+}
+class TicketService {
+  + creer(t : Ticket, travailBloque : boolean, u : Utilisateur) : Ticket
+  + affecter(id : Long, technicienId : Long, p : Priorite, u : Utilisateur) : void
+  + changerStatut(id : Long, s : StatutTicket, u : Utilisateur) : void
+  + resoudre(id : Long, solution : String, u : Utilisateur) : void
+  + confirmer(id : Long, u : Utilisateur) : void
+  + refuser(id : Long, u : Utilisateur) : void
+  + annuler(id : Long, u : Utilisateur) : void
+  + consulter(id : Long, u : Utilisateur) : Ticket
+}
+ConversationDao <-- AssistantService
+AssistantService --> ClientIA
+BrouillonService --> ClientIA
+ConversationDao <-- BrouillonService
+TicketDao <-- TicketService
+@enduml

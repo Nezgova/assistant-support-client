@@ -1,172 +1,108 @@
-# Architecture et logique métier
+# Architecture
 
 ## 1. Choix techniques
 
 | Besoin | Choix | Raison |
 |---|---|---|
-| Langage | Java 17 | Version déjà utilisée en cours |
-| Web | Servlets, JSP et JSTL (Jakarta EE 10) | Demandé par le sujet, et vu en cours |
-| Temps réel | Jakarta WebSocket 2.1 | Demandé par le sujet |
-| Serveur | Tomcat 10.1 | Léger, gère les packages `jakarta.*` |
-| Données | JPA avec Hibernate 6.4 | Moins de code que JDBC, vu en cours |
-| Base | MariaDB de XAMPP, ou MySQL 8 | Facile à installer pour les trois membres |
-| Appel à l'IA | `java.net.http.HttpClient` | Imposé par le sujet |
-| JSON | Jackson | Lecture des réponses de l'API |
-| Mots de passe | PBKDF2, fourni par le JDK | Aucune bibliothèque à ajouter |
-| Tests | JUnit 5 | Standard en Java |
-| Construction | Maven, packaging `war` | Même projet sur tous les postes |
+| Pages et serveur | Jakarta EE : servlets, JSP, WebSocket | Demandé par le sujet |
+| Serveur | Tomcat 10.1, lancé par Maven | Rien à installer |
+| Données | Hibernate (JPA) | Moins de code que JDBC, vu en cours |
+| Base | MariaDB de XAMPP | Déjà installée |
+| Mise à jour de la base | Flyway | La même base pour les trois membres |
+| IA | API Gemini, avec `java.net.http` | Offre gratuite, module Java imposé par le sujet |
+| JSON | Jackson | Lit les réponses de Gemini |
 
-**Attention : le Tomcat 8.5 fourni par XAMPP ne convient pas.** Il utilise `javax.*` et non `jakarta.*`. On utilise XAMPP pour la base seulement.
+**Jakarta EE** n'est pas une interface graphique. C'est un ensemble d'outils Java pour créer une application web : le code Java s'exécute sur le serveur, et l'utilisateur voit des pages HTML dans son navigateur.
 
-## 2. Architecture en couches
+## 2. Les couches
 
-```mermaid
-%% nom: 07-architecture
-flowchart TB
-    N["Navigateur"]
-    subgraph TOMCAT["Tomcat 10.1"]
-        F["Filtre d'authentification"]
-        P["Présentation<br/>Servlets, JSP, WebSocket"]
-        S["Service<br/>Règles de gestion, transactions"]
-        D["DAO<br/>JPA / Hibernate"]
-        I["ClientIA<br/>java.net.http"]
-    end
-    B[("MariaDB / MySQL")]
-    X["API d'IA"]
-    N -->|"HTTP, WebSocket"| F --> P --> S
-    S --> D --> B
-    S --> I -->|"HTTPS"| X
-```
+![Architecture](diagrammes/07-architecture.png)
 
-- La **présentation** lit la requête, appelle un service et affiche le résultat. Elle ne contient aucune règle de gestion.
-- Le **service** vérifie les droits et les règles, et gère la transaction.
-- Le **DAO** lit et écrit en base. Il ne prend aucune décision.
-
-C'est une seule application (un monolithe). Des microservices seraient inutiles pour cette taille et pour trois personnes.
-
-## 3. Packages
-
-Chaque package a un seul responsable, pour limiter les conflits Git.
-
-| Package `ma.emsi.support.…` | Contenu | Responsable |
+| Couche | Rôle | Exemple |
 |---|---|---|
-| `commun` | `JpaUtil`, configuration, exceptions | Mohamed |
-| `modele` | Toutes les entités et énumérations | Mohamed |
-| `ticket` | `TicketDao`, `TicketService`, `CalculateurPriorite`, servlets | Abdelouafi |
-| `connaissance` | `ArticleDao`, `ArticleService`, servlets | Abdelouafi |
-| `assistant` | `AssistantService`, `RechercheArticles`, `ClientIA`, `ConversationDao`, `AssistantEndpoint` | Mohamed |
-| `compte` | Connexion, filtre, `UtilisateurService`, catégories | Soufiane |
-| `tempsreel` | `TicketEndpoint`, `MessageTicketService` | Soufiane |
-| `pilotage` | Tableau de bord, export | Soufiane |
-| `brouillon` | `BrouillonService` : ticket prérempli | Soufiane |
+| **Présentation** | Lit la requête, appelle un service, affiche une page | `TicketServlet`, `tickets.jsp` |
+| **Service** | Vérifie les droits et les règles de gestion | `TicketService` |
+| **DAO** | Lit et écrit dans la base | `TicketDao` |
 
-## 4. Contrats entre les membres
+Une couche n'appelle que celle du dessous. Une servlet n'utilise donc jamais Hibernate directement.
 
-Ces signatures permettent à chacun d'avancer sans attendre les autres. Mohamed les ajoute au projet dès le départ. **Toute modification se décide à trois.**
+## 3. Les classes principales
 
-```java
-// Placé en session sous la clé "utilisateur" par la connexion (Soufiane)
-public record UtilisateurConnecte(Long id, String nomComplet, Role role) {}
+![Classes de service](diagrammes/08-classes-service.png)
 
-// Fourni par Abdelouafi
-public interface TicketService {
-    Ticket creer(DemandeTicket demande, UtilisateurConnecte u);
-    Ticket affecter(Long ticketId, Long technicienId, Priorite priorite, UtilisateurConnecte u);
-    Ticket changerStatut(Long ticketId, StatutTicket statut, UtilisateurConnecte u);
-    Ticket resoudre(Long ticketId, String solution, UtilisateurConnecte u);
-    Ticket confirmer(Long ticketId, UtilisateurConnecte u);
-    Ticket refuser(Long ticketId, UtilisateurConnecte u);
-    Ticket annuler(Long ticketId, UtilisateurConnecte u);
-    Ticket consulter(Long ticketId, UtilisateurConnecte u);          // vérifie le droit d'accès
-    List<Ticket> rechercher(FiltreTicket filtre, UtilisateurConnecte u);
-}
-public record DemandeTicket(Long conversationId, String titre, String description,
-                            Long categorieId, Impact impact, boolean travailBloque) {}
-public record FiltreTicket(String texte, StatutTicket statut, Priorite priorite,
-                           Long categorieId, Long technicienId) {}   // null = pas de filtre
+Notions de programmation objet utilisées :
 
-// Fourni par Mohamed
-public interface AssistantService {
-    Conversation demarrer(UtilisateurConnecte u);
-    ReponseAssistant repondre(Long conversationId, String texte, UtilisateurConnecte u);
-    void marquerResolue(Long conversationId, UtilisateurConnecte u);
-}
-public record ReponseAssistant(String texte, List<Article> articles, boolean secours) {}
-public interface ClientIA {
-    String generer(String consigne, List<MessageChat> messages) throws IAException;
-}
+- **Héritage et généricité :** chaque DAO hérite de `GenericDao<T>`, qui contient les opérations communes.
+- **Interface et polymorphisme :** `ClientIA` a deux versions, Gemini et simulée. Le reste du code ne voit pas la différence.
+- **Encapsulation :** les champs des entités sont privés.
 
-// Fourni par Soufiane, appelé par Abdelouafi pour afficher le formulaire
-public interface BrouillonService {
-    BrouillonTicket proposerBrouillon(Long conversationId, UtilisateurConnecte u);
-}
-public record BrouillonTicket(String titre, String description, Long categorieId, Impact impact) {}
+## 4. Méthodes communes
 
-// Déclaré par Mohamed, appelé par Abdelouafi, implémenté par Soufiane
-public interface EcouteurTicket {
-    void surEvenement(EvenementTicket evenement);                    // appelé après le commit
-}
-public record EvenementTicket(Long ticketId, ActionTicket action, String nouvelleValeur,
-                              Long demandeurId, Long technicienId) {}
-```
+Respectez ces signatures : les autres membres les appellent. **Changez-les seulement après en avoir parlé.**
 
-`TicketService.creer` passe lui-même la conversation à `ESCALADEE`, dans la même transaction que la création du ticket.
+| Classe | Méthode | Par | Utilisée par |
+|---|---|---|---|
+| `AssistantService` | `Conversation demarrer(Utilisateur u)` | Mohamed | Mohamed |
+| | `MessageChat repondre(Long conversationId, String texte, Utilisateur u)` | | |
+| | `void marquerResolue(Long conversationId, Utilisateur u)` | | |
+| `ConversationDao` | `List<MessageChat> messages(Long conversationId)` | Mohamed | Soufiane, Abdelouafi |
+| `BrouillonService` | `Ticket proposer(Long conversationId, Utilisateur u)`, sans l'enregistrer | Soufiane | Abdelouafi |
+| `TicketService` | `Ticket creer(Ticket t, boolean travailBloque, Utilisateur u)` | Abdelouafi | Abdelouafi |
+| | `void affecter(Long id, Long technicienId, Priorite p, Utilisateur u)` | | |
+| | `void changerStatut(Long id, StatutTicket s, Utilisateur u)` | | |
+| | `void resoudre(Long id, String solution, Utilisateur u)` | | |
+| | `void confirmer(Long id, Utilisateur u)`, `refuser`, `annuler` | | |
+| | `Ticket consulter(Long id, Utilisateur u)`, vérifie le droit d'accès | Abdelouafi | Soufiane |
+
+L'utilisateur connecté est en session : `(Utilisateur) requete.getSession().getAttribute("utilisateur")`.
+
+**En cas d'erreur**, un service lance :
+
+- `RegleMetierException` : la servlet affiche le message dans la page ;
+- `AccesRefuseException` : la page 403 s'affiche toute seule.
+
+**Hibernate** s'utilise avec `JpaUtil.lire(...)` et `JpaUtil.ecrire(...)`. Si une action modifie plusieurs tables, par exemple un ticket et son historique, faites tout dans **un seul** `ecrire` : en cas d'erreur, rien n'est enregistré.
 
 ## 5. Adresses
 
-| Adresse | Méthodes | Rôles | Responsable |
-|---|---|---|---|
-| `/connexion`, `/deconnexion` | GET, POST | Public ; connecté | Soufiane |
-| `/assistant` | GET | Employé | Mohamed |
-| `/ws/assistant/{conversationId}` | WebSocket | Employé | Mohamed |
-| `/articles`, `/articles/edition` | GET, POST | Tous en lecture ; technicien et manager en écriture | Abdelouafi |
-| `/tickets`, `/tickets/detail` | GET | Tous, selon RG-08 et RG-09 | Abdelouafi |
-| `/tickets/nouveau` | GET, POST | Employé | Abdelouafi |
-| `/tickets/action` | POST | Selon l'action | Abdelouafi |
-| `/ws/tickets/{ticketId}` | WebSocket | Demandeur, technicien affecté, manager | Soufiane |
-| `/tableau-de-bord`, `/tickets/export` | GET | Manager | Soufiane |
-| `/comptes`, `/categories` | GET, POST | Manager | Soufiane |
+| Adresse | Accès | Par |
+|---|---|---|
+| `/connexion`, `/deconnexion` | Tous | Soufiane |
+| `/assistant`, `/ws/assistant/{conversationId}` | Employé | Mohamed |
+| `/tickets`, `/tickets/detail` | Connecté, selon RG-08 et RG-09 | Abdelouafi |
+| `/tickets/nouveau` | Employé | Abdelouafi |
+| `/tickets/action` | Selon l'action | Abdelouafi |
+| `/articles`, `/articles/edition` | Lecture : tous. Écriture : technicien, manager | Abdelouafi |
+| `/ws/tickets/{ticketId}` | Demandeur, technicien affecté, manager | Soufiane |
+| `/comptes`, `/categories` | Manager | Soufiane |
+| `/tableau-de-bord`, `/tickets/export` | Manager | Soufiane |
 
-## 6. Fonctionnement de l'assistant
+## 6. Le chatbot
 
-1. Enregistrer le message de l'employé.
-2. Chercher les articles `PUBLIE` les plus proches (index `FULLTEXT`, 3 résultats au maximum). Ignorer les mots vides comme « ne », « pas », « mon », et les scores trop faibles.
-3. Envoyer à l'API : la consigne, les articles et les 10 derniers messages.
-4. Enregistrer la réponse et les articles cités, puis l'afficher.
+Quand un employé envoie un message :
 
-**Consigne de l'assistant :** répondre en français, en étapes courtes, uniquement à partir des articles fournis. Si aucun article ne convient, le dire et proposer un ticket. Ne jamais demander de mot de passe.
+1. Neo enregistre le message.
+2. `RechercheArticles` cherche au maximum 3 articles publiés, avec l'index `FULLTEXT` de la base.
+3. Neo envoie à Gemini une consigne, ces articles et la conversation.
+4. Gemini rédige une réponse à partir des articles. Neo l'enregistre et l'affiche.
 
-**Si l'API échoue** (erreur, quota, plus de 20 secondes) : `AssistantService` affiche directement les articles trouvés et propose un ticket.
+**Consigne :** répondre en français, en étapes courtes, uniquement avec les articles fournis. Si aucun ne convient, le dire et proposer un ticket. Ne jamais demander de mot de passe.
 
-`ClientIA` a deux implémentations, choisies par `IA_MODE` :
+**Si Gemini ne répond pas** (pas d'Internet, quota atteint, plus de 20 secondes), Neo affiche directement les articles trouvés. L'employé peut toujours créer un ticket.
 
-- `ClientIAHttp` : le vrai appel avec `java.net.http` ;
-- `ClientIASimule` : des réponses locales, pour les tests et une démonstration sans réseau.
+**Pour activer Gemini sur votre poste :** créez une clé gratuite dans [Google AI Studio](https://aistudio.google.com), puis suivez `config-local.example.properties`. Sans clé, l'assistant simulé est utilisé.
 
-Aucune transaction de base de données ne reste ouverte pendant l'appel à l'API, car il peut durer plusieurs secondes.
+- Modèle par défaut : `gemini-3.8-flash`, gratuit selon la page de tarifs consultée le 19/12/2026. Si le quota est atteint, changez `ia.modele`.
+- Dans l'offre gratuite, Google peut utiliser les textes envoyés pour améliorer ses produits. N'envoyez que des données fictives, et jamais le nom ni l'e-mail de l'employé.
 
 ## 7. Sécurité
 
-| Risque | Mesure |
+| Risque | Protection |
 |---|---|
-| Mot de passe volé | Hash PBKDF2 avec sel, jamais de mot de passe en clair |
-| Accès non autorisé | Filtre pour les pages, et vérification des droits **dans le service** |
-| Injection SQL | Requêtes JPA avec paramètres |
-| Script dans un message (XSS) | `<c:out>` dans les JSP, `textContent` en JavaScript. La réponse de l'IA est traitée comme une saisie utilisateur. |
-| Requête forgée (CSRF) | Jeton dans les formulaires, cookie `SameSite=Lax`, vérification de l'origine WebSocket |
-| Clé d'API exposée | Variable d'environnement, jamais dans Git ni dans le navigateur |
-| Données envoyées à l'IA | Ni nom ni e-mail de l'employé. Un avertissement demande de ne pas saisir de mot de passe. |
-| Consigne détournée par un utilisateur | L'assistant répond seulement du texte. Il ne peut rien modifier ; l'employé valide toujours le ticket. |
-| Deux modifications simultanées | `@Version` sur `Ticket` |
-
-## 8. Gestion des erreurs
-
-| Exception | Cas | Résultat |
-|---|---|---|
-| `ValidationException` | Champ vide ou invalide | Formulaire réaffiché avec le message |
-| `RegleMetierException` | Transition interdite, conversation déjà escaladée | Message clair |
-| `AccesRefuseException` | Droits insuffisants | Page 403 |
-| `IntrouvableException` | Identifiant inconnu | Page 404 |
-| `IAException` | API indisponible | Réponse de secours |
-
-Les erreurs sont journalisées avec `java.util.logging`, sans mot de passe ni clé.
+| Mot de passe volé | Enregistré haché avec sel (PBKDF2, fourni par Java) |
+| Page interdite | Filtre sur les pages, et vérification dans le service |
+| Injection SQL | Requêtes Hibernate avec paramètres |
+| Script dans un message | `<c:out>` dans les JSP, `textContent` en JavaScript |
+| Formulaire envoyé par un autre site | Cookie de session `SameSite=Lax`, et actions uniquement en `POST` |
+| Clé d'API publiée | Fichier `config-local.properties`, ignoré par Git |
+| Deux managers sur le même ticket | `@Version` : la seconde modification est refusée |

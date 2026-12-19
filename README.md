@@ -1,33 +1,34 @@
-# Assistant de support client
+# Neo
 
-Application de support informatique pour une entreprise. Un assistant aide d'abord l'employé à résoudre son problème. S'il n'y arrive pas, il l'aide à créer un ticket, que le manager confie à un technicien.
+Neo est un support informatique pour une entreprise. L'employé décrit son problème à un assistant, qui cherche une solution connue. S'il n'en trouve pas, l'assistant aide à créer un ticket. Le manager fixe la priorité et confie le ticket à un technicien.
 
-Projet Java, sujet n° 28. **État : conception terminée, code à commencer.**
+Projet Java, sujet n° 28 : assistant de support client.
 
-## Documentation
+**Équipe :** NEZHARI Mohamed (chef de projet), ER-RAQUI Abdelouafi, AIT OUCHN Soufiane
 
-| Document | Contenu |
+![Écran de l'assistant](docs/maquettes/2-assistant.png)
+
+*Maquette de l'écran principal.*
+
+## Lancer Neo
+
+**Il faut :** un JDK 17 ou plus récent, et XAMPP.
+
+1. Dans XAMPP, démarrer **MySQL**. Ne pas démarrer Tomcat : sa version ne convient pas.
+2. Dans le dossier du projet, sous PowerShell :
+   ```powershell
+   .\mvnw package cargo:run
+   ```
+3. Ouvrir <http://localhost:8080/neo>.
+
+La première fois, Maven télécharge les bibliothèques et Tomcat. La base `neo` se crée toute seule. `Ctrl + C` arrête l'application.
+
+| Problème | Solution |
 |---|---|
-| [Fiche projet](docs/01-fiche-projet.md) | Sujet, acteurs, fonctionnalités |
-| [Conception](docs/02-conception.md) | Cas d'utilisation, règles, UML, MCD/MLD, maquettes |
-| [Architecture](docs/03-architecture.md) | Choix techniques, couches, contrats, sécurité |
-| [Répartition](docs/04-repartition.md) | Qui fait quoi, et quand |
-| [Journal](docs/journal.md) | Décisions, problèmes et solutions pour le rapport |
-| [Règles de travail](CONTRIBUTING.md) | Git, code, définition de « terminé » |
-
-## Tâches par membre
-
-- [Mohamed (chef de projet) : socle, chatbot et API d'IA](docs/taches/mohamed-assistant.md)
-- [Abdelouafi : tickets et connaissances](docs/taches/abdelouafi-tickets.md)
-- [Soufiane : comptes, temps réel et pilotage](docs/taches/soufiane-temps-reel.md)
-
-## Installer la base
-
-1. Démarrer **MySQL** dans XAMPP.
-2. Ouvrir phpMyAdmin, onglet **Importer**.
-3. Importer `sql/01-schema.sql`, puis `sql/02-donnees.sql`.
-
-Le premier script supprime et recrée la base `support_client`.
+| `JAVA_HOME is not defined correctly` | Faire pointer la variable Windows `JAVA_HOME` vers votre JDK |
+| `Communications link failure` | Démarrer MySQL dans XAMPP |
+| Port 8080 déjà utilisé | Fermer l'autre application, souvent un autre Tomcat |
+| Mot de passe ou port MySQL différent | Copier `config-local.example.properties` en `config-local.properties` et y mettre vos valeurs |
 
 Comptes de démonstration, mot de passe `Demo2026!` :
 
@@ -36,3 +37,17 @@ Comptes de démonstration, mot de passe `Demo2026!` :
 | `manager@demo.test` | Manager |
 | `technicien1@demo.test`, `technicien2@demo.test` | Technicien |
 | `employe1@demo.test`, `employe2@demo.test` | Employé |
+
+Tant que la connexion n'est pas développée, la page d'accueil permet de choisir un compte sans mot de passe.
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [Kanban](KANBAN.md) | Avancement des tâches |
+| [Plan](docs/04-plan.md) | Qui fait quoi, dans quel ordre, et les dossiers |
+| [Règles de travail](CONTRIBUTING.md) | Git, base de données, code |
+| [Fiche projet](docs/01-fiche-projet.md) | Sujet, acteurs, fonctionnalités |
+| [Conception](docs/02-conception.md) | Règles de gestion, UML, MCD/MLD, maquettes |
+| [Architecture](docs/03-architecture.md) | Choix techniques, couches, méthodes communes |
+| [Journal](docs/journal.md) | Décisions et problèmes, pour le rapport |

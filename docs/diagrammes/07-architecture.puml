@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+actor "Navigateur" as N
+rectangle "Neo, sur Tomcat 10.1" {
+  component "Présentation\nServlets, JSP, WebSocket" as P
+  component "Service\nrègles de gestion" as S
+  component "DAO\nJPA, Hibernate" as D
+  component "ClientIA\njava.net.http" as I
+}
+database "MariaDB\n(XAMPP)" as B
+cloud "API Gemini" as X #e6ecf5
+N --> P : HTTP, WebSocket
+P --> S
+S --> D
+S --> I
+D --> B : SQL
+I --> X : HTTPS, JSON
+@enduml

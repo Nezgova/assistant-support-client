@@ -1,65 +1,54 @@
-# Soufiane : comptes, temps réel et pilotage
+# Soufiane : connexion, discussion et tableau de bord
 
-**Nom :** AIT OUCHN Soufiane · **Packages :** `compte`, `tempsreel`, `pilotage`, `brouillon`
+**AIT OUCHN Soufiane** · Packages : `compte`, `brouillon`, `tempsreel`, `pilotage`
 
-## À lire avant de commencer (vous ou votre agent)
+**À lire d'abord :** [règles de travail](../../CONTRIBUTING.md), [architecture](../03-architecture.md) (sections 2 à 5 et 7), [conception](../02-conception.md) (sections 1, 2 et 8).
 
-1. [CONTRIBUTING.md](../../CONTRIBUTING.md) : règles communes
-2. [Conception](../02-conception.md) : sections 1, 2, 6 et 8
-3. [Architecture](../03-architecture.md) : sections 2 à 5 et 7
+## Tâche 2 : connexion et rôles
 
-Ne modifiez pas les packages des autres membres. Pour changer un contrat, demandez d'abord leur accord.
+- [ ] `UtilisateurDao.trouverParEmail` et `UtilisateurService.connecter(email, motDePasse)`
+- [ ] Hachage PBKDF2 : le format est expliqué en haut de `V2__donnees_demo.sql`
+- [ ] `ConnexionServlet` sur `/connexion`, avec le formulaire de la maquette 1
+- [ ] Mettre l'`Utilisateur` en session sous le nom `"utilisateur"`
+- [ ] `ConnexionFiltre` : renvoyer vers `/connexion` si personne n'est connecté, et refuser les pages d'un autre rôle
+- [ ] Supprimer `ConnexionProvisoireServlet` et son formulaire dans `accueil.jsp`
 
-## Tâches
+**Terminé quand** les 5 comptes de démonstration se connectent, et qu'un employé voit « Accès refusé » sur `/comptes`.
 
-### 1. Connexion et rôles (branche `feature/connexion`)
+## Tâche 7 : comptes et catégories
 
-- [ ] Hash PBKDF2, au format décrit en tête de `sql/02-donnees.sql`
-- [ ] Connexion, déconnexion, nouvel identifiant de session après connexion
-- [ ] `UtilisateurConnecte` placé en session sous la clé `"utilisateur"`
-- [ ] Filtre : pages protégées selon le tableau de la section 5
-- [ ] Jeton CSRF utilisable par tous les formulaires
-- [ ] Mise en page commune : en-tête, menu selon le rôle, CSS, pages 403, 404 et 500
+- [ ] Comptes : liste, ajout, modification, désactivation
+- [ ] Catégories : liste, ajout, modification, désactivation
 
-**Terminé quand** les 5 comptes de démonstration se connectent et qu'un employé reçoit une erreur 403 sur `/comptes`.
+## Tâche 10 : ticket prérempli
 
-### 2. Administration (branche `feature/administration`)
+- [ ] `BrouillonService.proposer` : lire la conversation, et vérifier qu'elle appartient à l'employé
+- [ ] Demander à `ClientIA` un JSON avec le titre, la description, la catégorie et l'impact
+- [ ] Lire le JSON avec Jackson
+- [ ] Si l'IA échoue ou si le JSON est faux, utiliser le premier message comme titre et tous les messages de l'employé comme description
 
-- [ ] Comptes : créer, modifier, désactiver, changer le rôle
-- [ ] Catégories : créer, modifier, désactiver, urgence par défaut
+**Terminé quand** le formulaire est prérempli, même sans Internet.
 
-### 3. Discussion en temps réel (branche `feature/temps-reel`)
+## Tâche 11 : discussion en temps réel
 
-- [ ] `TicketEndpoint` : WebSocket qui vérifie la session, l'origine et l'accès avec `TicketService.consulter`
-- [ ] `MessageTicketService` : enregistrer, puis diffuser
-- [ ] Implémentation d'`EcouteurTicket` : notification des changements
-- [ ] Reconnexion automatique, et anciens messages chargés depuis la base
+- [ ] `TicketEndpoint` sur `/ws/tickets/{ticketId}` : vérifier l'accès avec `TicketService.consulter`
+- [ ] Enregistrer chaque message, puis l'envoyer à toutes les personnes connectées à ce ticket
+- [ ] Afficher les anciens messages à l'ouverture, dans `<div id="discussion">` de `ticket-detail.jsp`
 
-**Terminé quand** un employé et un technicien discutent dans deux navigateurs, et qu'un autre employé est refusé.
+**Terminé quand** un employé et un technicien discutent dans deux navigateurs différents.
 
-### 4. Pilotage (branche `feature/pilotage`)
+## Tâche 12 : tableau de bord et export
 
-- [ ] Nombre de tickets par statut, priorité et catégorie
-- [ ] Temps moyen de résolution, tickets en retard, charge par technicien
+- [ ] Nombre de tickets ouverts, à affecter et en retard
 - [ ] Part des conversations résolues sans ticket
-- [ ] Export CSV, avec les mêmes filtres que la liste
+- [ ] Tickets par catégorie et par technicien (maquette 6)
+- [ ] Export CSV de la liste des tickets
 
-**Terminé quand** les chiffres affichés correspondent à ceux calculés à la main sur les données de démonstration.
+**Terminé quand** les chiffres correspondent à ceux de la base.
 
-### 5. Ticket prérempli (branche `feature/brouillon`)
+## Attention
 
-- [ ] `BrouillonServiceImpl` : lire la conversation, après avoir vérifié qu'elle appartient à l'employé
-- [ ] Demander un JSON à `ClientIA` : titre, description, catégorie, impact
-- [ ] Vérifier le JSON : champs présents, catégorie existante, impact valide
-- [ ] Si l'IA échoue ou si le JSON est invalide, faire le brouillon avec les messages de l'employé
-
-**Terminé quand** le formulaire de ticket est prérempli après une conversation, même sans Internet.
-
-Mohamed fournit `ClientIA`. Commencez avec `ClientIASimule`, sans attendre la vraie API.
-
-## Points d'attention
-
-- Vos tâches 1 servent aux deux autres membres : commencez par là.
-- Les sessions WebSocket sont utilisées par plusieurs threads : utilisez `ConcurrentHashMap`, et n'envoyez pas deux messages en même temps sur une même session.
-- Message de connexion unique : « E-mail ou mot de passe incorrect ». Ne dites pas lequel est faux.
-- CSV : UTF-8 avec BOM et séparateur `;` pour Excel en français. Ajoutez une apostrophe devant les cellules qui commencent par `=`, `+`, `-` ou `@`.
+- Commencez par la tâche 2 : elle sert aux deux autres.
+- Message de connexion unique : « E-mail ou mot de passe incorrect ».
+- Plusieurs personnes utilisent la discussion en même temps : gardez les sessions dans une `ConcurrentHashMap`.
+- CSV : séparateur `;` et UTF-8 avec BOM, pour qu'Excel affiche bien les accents.
