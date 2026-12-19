@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Maquettes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d9dee3;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#1f2a33}
+.ecran{width:1100px;height:640px;margin:24px auto;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.seul .ecran{display:none}.seul .ecran:target{display:flex;margin:0}
+header{background:#14405c;color:#fff;padding:13px 24px;display:flex;gap:26px;align-items:center}header b{margin-right:auto}
+header .ici{border-bottom:2px solid #fff}main{flex:1;padding:22px 24px;display:flex;gap:24px;min-height:0}
+h1{font-size:21px;margin:0 0 14px}h2{font-size:15px;margin:0 0 8px}.col{flex:1;display:flex;flex-direction:column;min-width:0}.cote{flex:0 0 300px}
+.msg{max-width:74%;padding:10px 14px;border-radius:8px;margin-bottom:10px;background:#eef2f5}.moi{align-self:flex-end;background:#d3e8f5}
+.champ{border:1px solid #93a1ac;border-radius:4px;padding:8px 10px;margin:3px 0 13px;background:#fff}.haut{height:84px}
+.btn{display:inline-block;border:1px solid #14405c;color:#14405c;border-radius:4px;padding:8px 15px;margin-right:8px}.p{background:#14405c;color:#fff}
+.bas{margin-top:auto}.note{color:#52616c;font-size:14px}.bloc{border:1px solid #c6ced5;border-radius:6px;padding:13px 15px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #dbe1e6}th{font-size:13px;color:#52616c}
+.t{padding:2px 9px;border-radius:4px;background:#e4e9ed;white-space:nowrap}.h{background:#f6d5cf}.m{background:#fae9bf}
+.kpi{display:flex;gap:14px;margin-bottom:18px}.kpi div{flex:1;border:1px solid #c6ced5;border-radius:6px;padding:12px 15px}.kpi strong{display:block;font-size:27px}
+.barre{display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;margin:9px 0}.barre i{display:block;height:15px;background:#2c7da8}
+.sel{background:#eaf4fa}
+</style></head><body>
+<section class="ecran" id="e1"><header><b>Support</b><span class="ici">Assistant</span><span>Mes tickets</span><span>Articles</span><span>Karim Tazi</span></header>
+<main><div class="col"><h1>Quel est votre problème ?</h1>
+<div class="msg moi">Mon imprimante ne marche pas.</div>
+<div class="msg">Essayez ces étapes :<br>1. Vérifiez qu'elle est allumée.<br>2. Annulez les documents bloqués dans la file d'attente.<br>3. Redémarrez l'imprimante.</div>
+<div class="msg moi">C'est fait, rien ne change.</div>
+<div class="msg">Je n'ai pas d'autre solution dans la base. Je peux vous aider à créer un ticket.</div>
+<div><span class="btn">Problème résolu</span><span class="btn p">Créer un ticket</span></div>
+<div class="bas"><div class="champ note">Écrivez votre message…</div><div class="note">Ne saisissez jamais de mot de passe ici.</div></div></div>
+<aside class="cote"><h2>Articles utilisés</h2><div class="bloc">Imprimante qui n'imprime pas<br><span class="note">Périphérique</span></div></aside></main></section>
+
+<section class="ecran" id="e2"><header><b>Support</b><span>Assistant</span><span class="ici">Mes tickets</span><span>Articles</span><span>Karim Tazi</span></header>
+<main><div class="col"><h1>Créer un ticket</h1><p class="note" style="margin-top:0">L'assistant a rempli ce formulaire. Vérifiez-le avant d'envoyer.</p>
+Titre<div class="champ">Imprimante du 2e étage en panne</div>
+Description<div class="champ haut">L'imprimante ne répond plus. File d'attente vidée et redémarrage effectué, sans effet.</div>
+Catégorie<div class="champ">Périphérique ▾</div>
+Qui est touché ?<div class="champ">Moi seulement ▾</div>
+<div style="margin-bottom:16px">☐ Je ne peux plus travailler</div>
+<div><span class="btn p">Envoyer le ticket</span><span class="btn">Retour à l'assistant</span></div></div>
+<aside class="cote"><div class="bloc"><h2>Priorité proposée</h2><span class="t">BASSE</span><p class="note">Le manager fixera la priorité finale.</p></div></aside></main></section>
+
+<section class="ecran" id="e3"><header><b>Support</b><span class="ici">À affecter</span><span>Tickets</span><span>Tableau de bord</span><span>Comptes</span><span>Salma Alaoui</span></header>
+<main><div class="col"><h1>Tickets à affecter</h1><table><tr><th>N°</th><th>Titre</th><th>Impact</th><th>Priorité proposée</th></tr>
+<tr class="sel"><td>3</td><td>Ordinateur qui ne démarre plus</td><td>Individuel</td><td><span class="t m">MOYENNE</span></td></tr>
+<tr><td>4</td><td>VPN coupé pour la comptabilité</td><td>Service</td><td><span class="t h">HAUTE</span></td></tr>
+<tr><td>5</td><td>Installer un lecteur PDF</td><td>Individuel</td><td><span class="t">BASSE</span></td></tr></table></div>
+<aside class="cote" style="flex-basis:350px"><div class="bloc"><h2>N° 3 : Ordinateur qui ne démarre plus</h2><p>Écran noir depuis ce matin, voyant éteint.</p><p class="note">Karim Tazi, Comptabilité<br>Catégorie : Matériel : poste</p>
+Priorité finale<div class="champ">MOYENNE (48 h) ▾</div>Technicien<div class="champ">Youssef Bennani (0 ticket en cours) ▾</div><span class="btn p">Affecter</span><span class="btn">Voir la conversation</span></div></aside></main></section>
+
+<section class="ecran" id="e4"><header><b>Support</b><span class="ici">Mes tickets</span><span>Articles</span><span>Nadia Idrissi</span></header>
+<main><div class="col"><h1>N° 2 : Plus d'Internet au service RH</h1>
+<div class="msg">Tout le service RH n'a plus Internet.</div><div class="msg moi">Bonjour, je vérifie le commutateur de votre étage.</div><div class="msg">Merci, toute l'équipe est bloquée.</div>
+<div class="bas"><div class="champ note">Répondre à Leila Fassi…</div></div></div>
+<aside class="cote" style="flex-basis:350px"><div class="bloc"><h2>Ticket</h2><p><span class="t">EN_COURS</span> <span class="t h">HAUTE</span> <span class="t h">En retard</span></p>
+Solution<div class="champ haut note">Obligatoire pour résoudre le ticket</div><span class="btn p">Résoudre</span><span class="btn">Mettre en attente</span></div>
+<div class="bloc"><h2>Historique</h2><span class="note">Créé par Leila Fassi<br>Affecté par Salma Alaoui<br>Commencé par Nadia Idrissi</span></div></aside></main></section>
+
+<section class="ecran" id="e5"><header><b>Support</b><span>À affecter</span><span>Tickets</span><span class="ici">Tableau de bord</span><span>Comptes</span><span>Salma Alaoui</span></header>
+<main><div class="col"><h1>Tableau de bord</h1><div class="kpi"><div><strong>12</strong>tickets ouverts</div><div><strong>3</strong>à affecter</div><div><strong>2</strong>en retard</div><div><strong>58 %</strong>résolus sans ticket</div></div>
+<div style="display:flex;gap:24px"><div class="bloc col"><h2>Tickets ouverts par catégorie</h2>
+<div class="barre">Réseau<i style="width:100%"></i>5</div><div class="barre">Périphérique<i style="width:60%"></i>3</div><div class="barre">Messagerie<i style="width:40%"></i>2</div><div class="barre">Matériel : poste<i style="width:40%"></i>2</div></div>
+<div class="bloc col"><h2>Charge par technicien</h2><div class="barre">Nadia Idrissi<i style="width:100%"></i>5</div><div class="barre">Youssef Bennani<i style="width:80%"></i>4</div></div></div>
+<div><span class="btn">Exporter en CSV</span></div><p class="note">Chiffres d'exemple</p></div></main></section>
+<script>if(location.hash)document.body.className='seul'</script>
+</body></html>
