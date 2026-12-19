@@ -9,7 +9,7 @@ Une ligne par tâche, dans l'ordre. Le ✅ ou le 🔵 se trouve dans la colonne 
 | | **Samedi 19 décembre** | | | | | |
 | 1 | Conception, base du projet, thème | Mohamed | | | | ✅ |
 | | **Dimanche 20, matin** | | | | | |
-| 2 | Connexion et rôles | Soufiane | 1 | 🔵 | | |
+| 2 | Connexion et rôles | Soufiane | 1 | 🔵 | | ✅ |
 | 3 | Règles des tickets et priorité | Abdelouafi | 1 | 🔵 | | |
 | 4 | Recherche d'articles et assistant simulé | Mohamed | 1 | | | ✅ |
 | | **Dimanche 20, après-midi** | | | | | |
