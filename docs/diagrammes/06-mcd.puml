@@ -17,6 +17,7 @@ class CATEGORIE {
   <u>id
   libellé
   urgence par défaut
+  icône
 }
 class ARTICLE {
   <u>id

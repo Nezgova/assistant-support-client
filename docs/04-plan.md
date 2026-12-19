@@ -48,9 +48,9 @@ neo/
     │   ├── config.properties configuration commune
     │   └── db/migration/     scripts SQL                            tous
     ├── main/webapp/
-    │   ├── ressources/       neo.css, logo, police                  Mohamed
+    │   ├── ressources/       neo.css, logo, icônes, police          Mohamed
     │   └── WEB-INF/
-    │       ├── tags/         page.tag : menu et mise en page        Mohamed
+    │       ├── tags/         page.tag, icone.tag, raccourci.tag     Mohamed
     │       └── vues/         pages JSP                              tous
     └── test/java/            tests
 ```

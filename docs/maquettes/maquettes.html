@@ -3,195 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <title>Maquettes de Neo</title>
-<!-- Les maquettes utilisent le vrai thème : copiez le HTML d'un écran dans votre JSP. -->
+<!-- Les maquettes utilisent le vrai thème : copiez le HTML d'un écran dans votre JSP.
+     Dans une JSP, remplacez <svg class="icone">... par <neo:icone nom="ticket"/>,
+     et le menu par <neo:page titre="..." actif="...">. -->
 <link rel="stylesheet" href="../../src/main/webapp/ressources/neo.css">
 <style>
-    .ecran { height: 760px; min-height: 0; margin-bottom: 40px; overflow: hidden; }
-    .ecran.cadre .menu { position: static; height: 760px; }
-    .entree.ecran .couverture { background-size: 380px 380px; }
+    .ecran.ecran { height: 820px; min-height: 0; margin-bottom: 40px; overflow: hidden; }
+    .ecran .menu { position: static; height: 820px; }
     .seul .ecran { display: none; }
     .seul .ecran:target { display: grid; margin: 0; }
 </style>
 </head>
 <body>
+<svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+<!-- Icônes Lucide (lucide.dev), licence ISC. Utilisation : <neo:icone nom="ticket"/> -->
+<symbol id="alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M5 3 2 6" /><path d="m22 6-3-3" /><path d="M6.38 18.7 4 21" /><path d="M17.64 18.67 20 21" /></symbol>
+<symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M14 4v4" /><path d="M18 4v4" /><path d="M2 8h20" /></symbol>
+<symbol id="book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+<symbol id="building-2" viewBox="0 0 24 24"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+<symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+<symbol id="file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+<symbol id="hard-drive-download" viewBox="0 0 24 24"><path d="M10 18h.01" /><path d="M12 2v8" /><path d="m15 7-3 3-3-3" /><path d="M6 18h.01" /><rect x="2" y="14" width="20" height="8" rx="2" /></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol>
+<symbol id="hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol>
+<symbol id="key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" /></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M12 8v4" /><path d="M12 16h.01" /></symbol>
+<symbol id="tags" viewBox="0 0 24 24"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z" /><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193" /><circle cx="10.5" cy="6.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></symbol>
+<symbol id="undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+<symbol id="user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+</svg>
 
+<!-- ========== Maquette 1 ========== -->
 <section class="ecran entree" id="e1">
-    <div class="couverture">
-        <h1>Neo</h1>
-        <p>Le support informatique qui répond avant d'ouvrir un ticket.</p>
-    </div>
     <div class="formulaire">
-        <h2>Connexion</h2>
-        <label class="champ"><span>E-mail</span><input type="email" value="employe1@demo.test"></label>
-        <label class="champ"><span>Mot de passe</span><input type="password" value="Demo2026!"></label>
-        <button class="bouton">Se connecter</button>
+        <img class="logo" src="../../src/main/webapp/ressources/logo.png" alt="Neo">
+        <h1>Bienvenue</h1>
+        <p>Connectez-vous avec votre compte de l'entreprise.</p>
+        <label class="champ"><span>E-mail</span><span class="avec-icone"><svg class="icone" aria-hidden="true"><use href="#mail"/></svg><input type="email" value="employe1@demo.test"></span></label>
+        <label class="champ"><span>Mot de passe</span><span class="avec-icone"><svg class="icone" aria-hidden="true"><use href="#lock"/></svg><input type="password" value="Demo2026!"></span></label>
+        <button class="bouton large">Se connecter <svg class="icone" aria-hidden="true"><use href="#arrow-right"/></svg></button>
     </div>
+    <aside class="presentation">
+        <svg class="orbite" viewBox="0 0 600 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path fill="currentColor" d="M330 48C470 6 640 20 628 190 612 420 360 690 90 790 340 660 560 420 592 220 612 80 480 34 330 48z"/></svg>
+        <h2>Une solution d'abord, un ticket si besoin.</h2>
+        <div class="parcours">
+            <div class="ligne moi"><div class="bulle">Mon imprimante ne marche pas.</div></div>
+            <div class="ligne"><img class="robot" src="../../src/main/webapp/ressources/icone.png" alt="Assistant"><div><div class="bulle">Annulez les documents bloqués, puis redémarrez-la.</div></div></div>
+            <div class="panneau"><span class="pastille vert"><svg class="icone" aria-hidden="true"><use href="#circle-check"/></svg></span><span><strong>Problème résolu</strong><br><span class="doux">Aucun ticket nécessaire</span></span></div>
+        </div>
+    </aside>
 </section>
 
+<!-- ========== Maquette 2 ========== -->
 <section class="ecran cadre" id="e2">
 <header class="menu">
-    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/drapeau.svg" alt="">Neo</a>
+    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/logo.png" alt="Neo"></a>
     <nav>
-        <a href="#" class="actif">Assistant</a>
-        <a href="#">Mes tickets</a>
-        <a href="#">Articles</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#house"/></svg>Accueil</a>
+        <a href="#" class="actif"><svg class="icone" aria-hidden="true"><use href="#message-circle"/></svg>Assistant</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Mes tickets</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Articles</a>
     </nav>
-    <div class="compte"><strong>Karim Tazi</strong>Comptabilité<br><button>Se déconnecter</button></div>
+    <div class="compte"><span class="avatar">KT</span><span class="nom"><strong>Karim Tazi</strong><span class="doux">Comptabilité</span></span><button class="bouton-icone" aria-label="Se déconnecter"><svg class="icone" aria-hidden="true"><use href="#log-out"/></svg></button></div>
 </header>
 <main>
-    <div class="titre"><h1>Quel est votre problème ?</h1></div>
+    <div class="titre"><div><h1>Assistant</h1><p>Décrivez votre problème, il cherche une solution.</p></div><div class="actions"></div></div>
     <div class="contenu">
-<div class="deux-colonnes">
-    <div>
-        <div class="discussion">
-            <div class="bulle moi">Mon imprimante ne marche pas.</div>
-            <div class="bulle">Essayez ces étapes :
+<div class="panneau">
+    <div class="discussion">
+        <div class="ligne moi"><div class="bulle">Mon imprimante ne marche pas.</div></div>
+        <div class="ligne"><img class="robot" src="../../src/main/webapp/ressources/icone.png" alt="Assistant"><div><div class="bulle">Essayez ces étapes :
 1. Vérifiez qu'elle est allumée.
 2. Annulez les documents bloqués dans la file d'attente.
-3. Redémarrez l'imprimante.</div>
-            <div class="bulle moi">C'est fait, rien ne change.</div>
-            <div class="bulle">Je n'ai pas d'autre solution dans la base. Je peux vous aider à créer un ticket.</div>
-        </div>
-        <div class="actions" style="margin-bottom: 28px">
-            <button class="bouton secondaire">Problème résolu</button>
-            <button class="bouton">Créer un ticket</button>
-        </div>
-        <form class="saisie"><input placeholder="Écrivez votre message" aria-label="Message"><button class="bouton" type="button">Envoyer</button></form>
-        <p class="doux" style="margin-top: 10px">Ne saisissez jamais de mot de passe ici.</p>
+3. Redémarrez l'imprimante.</div><div class="sources"><a class="puce" href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Imprimante qui n'imprime pas</a></div></div></div>
+        <div class="ligne moi"><div class="bulle">C'est fait, rien ne change.</div></div>
+        <div class="ligne"><img class="robot" src="../../src/main/webapp/ressources/icone.png" alt="Assistant"><div><div class="bulle">Je n'ai pas d'autre solution. Voulez-vous créer un ticket ? Je le remplis avec notre conversation.</div><div class="actions" style="margin-top: 12px"><button class="bouton"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Créer un ticket</button><button class="bouton secondaire"><svg class="icone" aria-hidden="true"><use href="#check"/></svg>Problème résolu</button></div></div></div>
     </div>
-    <aside class="encadre">
-        <h2>Articles utilisés</h2>
-        <a href="#">Imprimante qui n'imprime pas</a>
-    </aside>
+    <form class="saisie"><input placeholder="Écrivez votre message" aria-label="Message"><button type="button" class="bouton-icone plein" aria-label="Envoyer"><svg class="icone" aria-hidden="true"><use href="#send"/></svg></button></form>
+    <p class="doux" style="margin-top: 10px">Ne saisissez jamais de mot de passe ici.</p>
 </div>
     </div>
 </main>
 </section>
+
+<!-- ========== Maquette 3 ========== -->
 <section class="ecran cadre" id="e3">
 <header class="menu">
-    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/drapeau.svg" alt="">Neo</a>
+    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/logo.png" alt="Neo"></a>
     <nav>
-        <a href="#">Assistant</a>
-        <a href="#" class="actif">Mes tickets</a>
-        <a href="#">Articles</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#house"/></svg>Accueil</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#message-circle"/></svg>Assistant</a>
+        <a href="#" class="actif"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Mes tickets</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Articles</a>
     </nav>
-    <div class="compte"><strong>Karim Tazi</strong>Comptabilité<br><button>Se déconnecter</button></div>
+    <div class="compte"><span class="avatar">KT</span><span class="nom"><strong>Karim Tazi</strong><span class="doux">Comptabilité</span></span><button class="bouton-icone" aria-label="Se déconnecter"><svg class="icone" aria-hidden="true"><use href="#log-out"/></svg></button></div>
 </header>
 <main>
-    <div class="titre"><h1>Créer un ticket</h1></div>
+    <div class="titre"><div><h1>Créer un ticket</h1></div><div class="actions"></div></div>
     <div class="contenu">
 <div class="deux-colonnes">
-    <form>
+    <form class="panneau">
         <label class="champ"><span>Titre</span><input value="Imprimante du 2e étage en panne"></label>
         <label class="champ"><span>Description</span><textarea>L'imprimante ne répond plus. File d'attente vidée et redémarrage effectué, sans effet.</textarea></label>
         <label class="champ"><span>Catégorie</span><select><option>Périphérique</option></select></label>
-        <label class="champ"><span>Qui est touché ?</span><select><option>Moi seulement</option></select></label>
+        <fieldset class="choix"><legend>Qui est touché ?</legend><label><input type="radio" name="impact" checked><svg class="icone" aria-hidden="true"><use href="#user-round"/></svg>Moi seulement</label><label><input type="radio" name="impact"><svg class="icone" aria-hidden="true"><use href="#users"/></svg>Mon service</label><label><input type="radio" name="impact"><svg class="icone" aria-hidden="true"><use href="#building-2"/></svg>L'entreprise</label></fieldset>
         <label class="case"><input type="checkbox"> Je ne peux plus travailler</label>
-        <div class="actions"><button class="bouton" type="button">Envoyer le ticket</button><button class="bouton secondaire" type="button">Retour à l'assistant</button></div>
+        <div class="actions"><button class="bouton" type="button"><svg class="icone" aria-hidden="true"><use href="#send"/></svg>Envoyer le ticket</button><button class="bouton secondaire" type="button">Retour à l'assistant</button></div>
     </form>
-    <aside class="encadre">
-        <h2>Formulaire prérempli</h2>
-        <p>L'assistant l'a rempli avec votre conversation. Vérifiez-le avant d'envoyer.</p>
-        <p style="margin: 0">Le manager fixera la priorité.</p>
+    <aside>
+        <div class="encadre"><svg class="icone" aria-hidden="true"><use href="#bot"/></svg><p>L'assistant a rempli ce formulaire avec votre conversation. Vérifiez-le avant d'envoyer.</p></div>
+        <div class="panneau" style="margin-top: 20px"><h2>Et ensuite ?</h2>
+            <dl class="details"><div><svg class="icone" aria-hidden="true"><use href="#flag"/></svg><dt>Manager</dt><dd>Fixe la priorité</dd></div><div><svg class="icone" aria-hidden="true"><use href="#wrench"/></svg><dt>Technicien</dt><dd>Vous répond ici</dd></div><div><svg class="icone" aria-hidden="true"><use href="#circle-check"/></svg><dt>Vous</dt><dd>Confirmez la solution</dd></div></dl></div>
     </aside>
 </div>
     </div>
 </main>
 </section>
+
+<!-- ========== Maquette 4 ========== -->
 <section class="ecran cadre" id="e4">
 <header class="menu">
-    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/drapeau.svg" alt="">Neo</a>
+    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/logo.png" alt="Neo"></a>
     <nav>
-        <a href="#" class="actif">Tickets</a>
-        <a href="#">Articles</a>
-        <a href="#">Tableau de bord</a>
-        <a href="#">Comptes</a>
-        <a href="#">Catégories</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#house"/></svg>Accueil</a>
+        <a href="#" class="actif"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Tickets</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Articles</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#layout-dashboard"/></svg>Tableau de bord</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#users"/></svg>Comptes</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#tags"/></svg>Catégories</a>
     </nav>
-    <div class="compte"><strong>Salma Alaoui</strong>Informatique<br><button>Se déconnecter</button></div>
+    <div class="compte"><span class="avatar">SA</span><span class="nom"><strong>Salma Alaoui</strong><span class="doux">Informatique</span></span><button class="bouton-icone" aria-label="Se déconnecter"><svg class="icone" aria-hidden="true"><use href="#log-out"/></svg></button></div>
 </header>
 <main>
-    <div class="titre"><h1>Tickets à affecter</h1></div>
+    <div class="titre"><div><h1>Tickets à affecter</h1><p>4 tickets attendent un technicien.</p></div><div class="actions"></div></div>
     <div class="contenu">
 <div class="deux-colonnes">
-    <div class="defile"><table class="tableau">
-        <tr><th>N°</th><th>Titre</th><th>Impact</th><th>Priorité proposée</th></tr>
-        <tr class="choisi"><td>3</td><td>Ordinateur qui ne démarre plus</td><td>Une personne</td><td><span class="etiquette MOYENNE">Moyenne</span></td></tr>
-        <tr><td>4</td><td>VPN coupé pour la comptabilité</td><td>Un service</td><td><span class="etiquette HAUTE">Haute</span></td></tr>
-        <tr><td>5</td><td>Serveur de fichiers inaccessible</td><td>L'entreprise</td><td><span class="etiquette CRITIQUE">Critique</span></td></tr>
-        <tr><td>6</td><td>Installer un lecteur PDF</td><td>Une personne</td><td><span class="etiquette BASSE">Basse</span></td></tr>
-    </table></div>
-    <aside class="encadre">
+    <ul class="liste">
+        <li><a href="#"><span class="pastille"><svg class="icone" aria-hidden="true"><use href="#building-2"/></svg></span><span class="texte"><strong>Serveur de fichiers inaccessible</strong><span class="doux">Toute l'entreprise, il y a 10 min</span></span><span class="etiquette CRITIQUE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Critique</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+        <li><a href="#"><span class="pastille"><svg class="icone" aria-hidden="true"><use href="#wifi"/></svg></span><span class="texte"><strong>VPN coupé pour la comptabilité</strong><span class="doux">Un service, il y a 45 min</span></span><span class="etiquette HAUTE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Haute</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+        <li><a href="#" class="choisi"><span class="pastille"><svg class="icone" aria-hidden="true"><use href="#monitor"/></svg></span><span class="texte"><strong>Ordinateur qui ne démarre plus</strong><span class="doux">Une personne, il y a 2 h</span></span><span class="etiquette MOYENNE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Moyenne</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+        <li><a href="#"><span class="pastille"><svg class="icone" aria-hidden="true"><use href="#hard-drive-download"/></svg></span><span class="texte"><strong>Installer un lecteur PDF</strong><span class="doux">Une personne, il y a 5 h</span></span><span class="etiquette BASSE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Basse</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+    </ul>
+    <aside class="panneau">
         <h2>Ordinateur qui ne démarre plus</h2>
-        <p>Écran noir depuis ce matin, voyant éteint.</p>
-        <p class="doux">Karim Tazi, Comptabilité</p>
-        <label class="champ"><span>Priorité finale</span><select><option>Moyenne (48 h)</option></select></label>
-        <label class="champ"><span>Technicien</span><select><option>Youssef Bennani (0 en cours)</option></select></label>
-        <button class="bouton">Affecter</button>
+        <p style="margin-bottom: 18px">Écran noir depuis ce matin, voyant éteint.</p>
+        <dl class="details" style="margin-bottom: 22px"><div><svg class="icone" aria-hidden="true"><use href="#user-round"/></svg><dt>Demandeur</dt><dd>Karim Tazi</dd></div><div><svg class="icone" aria-hidden="true"><use href="#monitor"/></svg><dt>Catégorie</dt><dd>Poste</dd></div><div><svg class="icone" aria-hidden="true"><use href="#message-circle"/></svg><dt>Échange</dt><dd><a href="#">Lire la conversation</a></dd></div></dl>
+        <label class="champ"><span>Priorité finale</span><select><option>Moyenne, 48 h (proposée)</option></select></label>
+        <label class="champ"><span>Technicien</span><select><option>Youssef Bennani, 0 en cours</option></select></label>
+        <button class="bouton large"><svg class="icone" aria-hidden="true"><use href="#check"/></svg>Affecter le ticket</button>
     </aside>
 </div>
     </div>
 </main>
 </section>
+
+<!-- ========== Maquette 5 ========== -->
 <section class="ecran cadre" id="e5">
 <header class="menu">
-    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/drapeau.svg" alt="">Neo</a>
+    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/logo.png" alt="Neo"></a>
     <nav>
-        <a href="#" class="actif">Mes tickets</a>
-        <a href="#">Articles</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#house"/></svg>Accueil</a>
+        <a href="#" class="actif"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Mes tickets</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Articles</a>
     </nav>
-    <div class="compte"><strong>Nadia Idrissi</strong>Informatique<br><button>Se déconnecter</button></div>
+    <div class="compte"><span class="avatar">NI</span><span class="nom"><strong>Nadia Idrissi</strong><span class="doux">Informatique</span></span><button class="bouton-icone" aria-label="Se déconnecter"><svg class="icone" aria-hidden="true"><use href="#log-out"/></svg></button></div>
 </header>
 <main>
-    <div class="titre"><h1>Plus d'Internet au service RH</h1><div class="actions"><span class="etiquette EN_COURS">En cours</span> <span class="etiquette HAUTE">Haute</span> <span class="etiquette retard">En retard</span></div></div>
+    <div class="titre"><div><h1>Plus d'Internet au service RH</h1><p>Ticket n° 2, créé hier par Leila Fassi</p></div><div class="actions"><span class="etiquette HAUTE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Haute</span><span class="etiquette retard"><svg class="icone" aria-hidden="true"><use href="#alarm-clock"/></svg>En retard</span></div></div>
     <div class="contenu">
+<ol class="etapes"><li class="fait"><span><svg class="icone" aria-hidden="true"><use href="#check"/></svg></span>Nouveau</li><li class="fait"><span><svg class="icone" aria-hidden="true"><use href="#check"/></svg></span>Assigné</li><li class="ici"><span><svg class="icone" aria-hidden="true"><use href="#wrench"/></svg></span>En cours</li><li class=""><span><svg class="icone" aria-hidden="true"><use href="#circle-check"/></svg></span>Résolu</li><li class=""><span><svg class="icone" aria-hidden="true"><use href="#lock"/></svg></span>Clôturé</li></ol>
 <div class="deux-colonnes">
-    <div>
+    <div class="panneau">
+        <h2>Discussion</h2>
         <div class="discussion">
-            <div class="bulle">Tout le service RH n'a plus Internet.</div>
-            <div class="bulle moi">Bonjour, je vérifie le commutateur de votre étage.</div>
-            <div class="bulle">Merci, toute l'équipe est bloquée.</div>
+            <div class="ligne"><span class="avatar beige">LF</span><div class="bulle">Tout le service RH n'a plus Internet.</div></div>
+            <div class="ligne moi"><span class="avatar">NI</span><div class="bulle">Bonjour, je vérifie le commutateur de votre étage.</div></div>
+            <div class="ligne"><span class="avatar beige">LF</span><div class="bulle">Merci, toute l'équipe est bloquée.</div></div>
         </div>
-        <form class="saisie"><input placeholder="Répondre à Leila Fassi" aria-label="Message"><button class="bouton" type="button">Envoyer</button></form>
+        <form class="saisie"><input placeholder="Répondre à Leila Fassi" aria-label="Message"><button type="button" class="bouton-icone plein" aria-label="Envoyer"><svg class="icone" aria-hidden="true"><use href="#send"/></svg></button></form>
     </div>
-    <div>
-        <aside class="encadre">
-            <label class="champ"><span>Solution</span><textarea placeholder="Obligatoire pour résoudre le ticket"></textarea></label>
-            <div class="actions"><button class="bouton">Résoudre</button><button class="bouton secondaire">Mettre en attente</button></div>
-        </aside>
-        <h2>Historique</h2>
-        <p class="doux">Créé par Leila Fassi<br>Affecté par Salma Alaoui<br>Commencé par Nadia Idrissi</p>
-    </div>
+    <aside>
+        <div class="panneau"><h2>Solution</h2>
+            <label class="champ"><textarea placeholder="Expliquez ce qui a réglé le problème" aria-label="Solution"></textarea></label>
+            <div class="actions"><button class="bouton"><svg class="icone" aria-hidden="true"><use href="#circle-check"/></svg>Résoudre</button><button class="bouton secondaire"><svg class="icone" aria-hidden="true"><use href="#pause"/></svg>En attente</button></div></div>
+        <div class="panneau"><h2>Détails</h2><dl class="details"><div><svg class="icone" aria-hidden="true"><use href="#wifi"/></svg><dt>Catégorie</dt><dd>Réseau</dd></div><div><svg class="icone" aria-hidden="true"><use href="#users"/></svg><dt>Impact</dt><dd>Un service</dd></div><div><svg class="icone" aria-hidden="true"><use href="#clock"/></svg><dt>Échéance</dt><dd>Hier, 23 h 40</dd></div></dl></div>
+    </aside>
 </div>
     </div>
 </main>
 </section>
+
+<!-- ========== Maquette 6 ========== -->
 <section class="ecran cadre" id="e6">
 <header class="menu">
-    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/drapeau.svg" alt="">Neo</a>
+    <a class="marque" href="#"><img src="../../src/main/webapp/ressources/logo.png" alt="Neo"></a>
     <nav>
-        <a href="#">Tickets</a>
-        <a href="#">Articles</a>
-        <a href="#" class="actif">Tableau de bord</a>
-        <a href="#">Comptes</a>
-        <a href="#">Catégories</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#house"/></svg>Accueil</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>Tickets</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#book-open"/></svg>Articles</a>
+        <a href="#" class="actif"><svg class="icone" aria-hidden="true"><use href="#layout-dashboard"/></svg>Tableau de bord</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#users"/></svg>Comptes</a>
+        <a href="#"><svg class="icone" aria-hidden="true"><use href="#tags"/></svg>Catégories</a>
     </nav>
-    <div class="compte"><strong>Salma Alaoui</strong>Informatique<br><button>Se déconnecter</button></div>
+    <div class="compte"><span class="avatar">SA</span><span class="nom"><strong>Salma Alaoui</strong><span class="doux">Informatique</span></span><button class="bouton-icone" aria-label="Se déconnecter"><svg class="icone" aria-hidden="true"><use href="#log-out"/></svg></button></div>
 </header>
 <main>
-    <div class="titre"><h1>Tableau de bord</h1><button class="bouton secondaire">Exporter en CSV</button></div>
+    <div class="titre"><div><h1>Tableau de bord</h1><p>Activité du support (chiffres d'exemple)</p></div><div class="actions"><button class="bouton secondaire"><svg class="icone" aria-hidden="true"><use href="#file-down"/></svg>Exporter en CSV</button></div></div>
     <div class="contenu">
-<div class="chiffres">
-        <div><strong>12</strong>tickets ouverts</div><div><strong>3</strong>à affecter</div><div><strong>2</strong>en retard</div><div><strong>58 %</strong>résolus sans ticket</div>
-    </div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px">
-        <div><h2>Tickets ouverts par catégorie</h2><div class="barre">Réseau<i style="width: 100%"></i>5</div><div class="barre">Périphérique<i style="width: 60%"></i>3</div><div class="barre">Messagerie<i style="width: 40%"></i>2</div><div class="barre">Poste<i style="width: 40%"></i>2</div></div>
-        <div><h2>Tickets en cours par technicien</h2><div class="barre">Nadia Idrissi<i style="width: 100%"></i>5</div><div class="barre">Youssef Bennani<i style="width: 80%"></i>4</div></div>
-    </div>
-    <p class="doux" style="margin-top: 24px">Chiffres d'exemple</p>
+<div class="chiffres"><div><span class="pastille rouge"><svg class="icone" aria-hidden="true"><use href="#alarm-clock"/></svg></span><span><strong>2</strong><span class="doux">tickets en retard</span></span></div><div><span class="pastille beige"><svg class="icone" aria-hidden="true"><use href="#inbox"/></svg></span><span><strong>3</strong><span class="doux">à affecter</span></span></div><div><span class="pastille "><svg class="icone" aria-hidden="true"><use href="#ticket"/></svg></span><span><strong>12</strong><span class="doux">tickets ouverts</span></span></div><div><span class="pastille vert"><svg class="icone" aria-hidden="true"><use href="#circle-check"/></svg></span><span><strong>58 %</strong><span class="doux">résolus sans ticket</span></span></div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px">
+    <div class="panneau"><h2>Tickets ouverts par catégorie</h2><div class="barre"><svg class="icone" aria-hidden="true"><use href="#wifi"/></svg><span>Réseau</span><i><b style="width: 100%"></b></i><strong>5</strong></div><div class="barre"><svg class="icone" aria-hidden="true"><use href="#printer"/></svg><span>Périphérique</span><i><b style="width: 60%"></b></i><strong>3</strong></div><div class="barre"><svg class="icone" aria-hidden="true"><use href="#mail"/></svg><span>Messagerie</span><i><b style="width: 40%"></b></i><strong>2</strong></div><div class="barre"><svg class="icone" aria-hidden="true"><use href="#monitor"/></svg><span>Poste</span><i><b style="width: 40%"></b></i><strong>2</strong></div></div>
+    <div class="panneau" style="margin: 0"><h2>En cours par technicien</h2><div class="barre"><svg class="icone" aria-hidden="true"><use href="#user-round"/></svg><span>Nadia Idrissi</span><i><b style="width: 100%"></b></i><strong>5</strong></div><div class="barre"><svg class="icone" aria-hidden="true"><use href="#user-round"/></svg><span>Youssef Bennani</span><i><b style="width: 80%"></b></i><strong>4</strong></div></div>
+</div>
+<ul class="liste">
+        <li class="entete"><h2>Tickets en retard</h2></li>
+        <li><a href="#"><span class="pastille rouge"><svg class="icone" aria-hidden="true"><use href="#wifi"/></svg></span><span class="texte"><strong>Plus d'Internet au service RH</strong><span class="doux">Nadia Idrissi, échéance dépassée de 16 h</span></span><span class="etiquette HAUTE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Haute</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+        <li><a href="#"><span class="pastille rouge"><svg class="icone" aria-hidden="true"><use href="#mail"/></svg></span><span class="texte"><strong>Boîte mail bloquée</strong><span class="doux">Youssef Bennani, échéance dépassée de 3 h</span></span><span class="etiquette MOYENNE"><svg class="icone" aria-hidden="true"><use href="#flag"/></svg>Moyenne</span><span class="fleche"><svg class="icone" aria-hidden="true"><use href="#chevron-right"/></svg></span></a></li>
+</ul>
     </div>
 </main>
 </section>
+
 <script>if (location.hash) document.body.className = 'seul'</script>
 </body>
 </html>

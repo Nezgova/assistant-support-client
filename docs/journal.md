@@ -18,7 +18,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | D-10 | 19/12/2026 | Flyway pour partager la base | Envoyer un fichier SQL à la main | Chaque poste se met à jour au démarrage, sans oubli |
 | D-11 | 19/12/2026 | Travail direct sur `main` | Pull Requests | Trois personnes, deux jours, et des packages séparés |
 | D-12 | 19/12/2026 | Tomcat lancé par Maven | Tomcat installé sur chaque poste | Une seule commande, et la même version pour tous |
-| D-13 | 19/12/2026 | Thème bleu marine et beige | Bibliothèque comme Bootstrap | Interface professionnelle et personnelle, en un seul fichier CSS |
+| D-13 | 19/12/2026 | Thème bleu marine et beige, icônes Lucide copiées dans le projet | Bibliothèque comme Bootstrap | Interface professionnelle et personnelle, en un seul fichier CSS |
 
 ## 2. Problèmes et solutions
 
@@ -78,6 +78,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 |---|---|---|
 | 19/12/2026 | Équipe, avec un agent d'IA | Fiche projet, conception, script SQL, architecture, maquettes et répartition |
 | 19/12/2026 | Équipe, avec un agent d'IA | Base du projet : Maven, Hibernate, Flyway, entités, thème. Diagrammes refaits avec PlantUML |
+| 19/12/2026 | Équipe, avec un agent d'IA | Nouveau logo, icônes, interface et maquettes refaites |
 
 ## 4. Plan du rapport
 

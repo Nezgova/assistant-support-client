@@ -8,7 +8,7 @@
 
 - [ ] `UtilisateurDao.trouverParEmail` et `UtilisateurService.connecter(email, motDePasse)`
 - [ ] Hachage PBKDF2 : le format est expliqué en haut de `V2__donnees_demo.sql`
-- [ ] `ConnexionServlet` sur `/connexion`, avec le formulaire de la maquette 1
+- [ ] `ConnexionServlet` sur `/connexion`, avec le formulaire de la maquette 1. Gardez le logo et la présentation à droite, déjà dans `accueil.jsp`
 - [ ] Mettre l'`Utilisateur` en session sous le nom `"utilisateur"`
 - [ ] `ConnexionFiltre` : renvoyer vers `/connexion` si personne n'est connecté, et refuser les pages d'un autre rôle
 - [ ] Supprimer `ConnexionProvisoireServlet` et son formulaire dans `accueil.jsp`
@@ -18,7 +18,7 @@
 ## Tâche 7 : comptes et catégories
 
 - [ ] Comptes : liste, ajout, modification, désactivation
-- [ ] Catégories : liste, ajout, modification, désactivation
+- [ ] Catégories : liste, ajout, modification, désactivation, choix de l'icône
 
 ## Tâche 10 : ticket prérempli
 

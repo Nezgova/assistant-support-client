@@ -28,6 +28,9 @@ public class Categorie {
 
     private boolean active = true;
 
+    /** Nom d'une icône de ressources/icones.svg */
+    private String icone = "circle-help";
+
     // Getters et setters
 
     public Long getId() {
@@ -64,5 +67,13 @@ public class Categorie {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public String getIcone() {
+        return icone;
+    }
+
+    public void setIcone(String icone) {
+        this.icone = icone;
     }
 }

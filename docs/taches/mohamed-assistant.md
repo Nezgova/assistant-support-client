@@ -28,6 +28,7 @@ Projet Maven, Hibernate, Flyway, entités, thème, menu commun et `ClientIASimul
 ## Tâche 5 : page du chatbot
 
 - [ ] `AssistantServlet` et `assistant.jsp`, à partir de la maquette 2
+- [ ] Accepter `/assistant?message=...` : la page d'accueil envoie ainsi la première question
 - [ ] `AssistantEndpoint` : reçoit un message par WebSocket et renvoie la réponse en JSON
 - [ ] Refuser la connexion si la conversation appartient à quelqu'un d'autre
 - [ ] Boutons « Problème résolu » et « Créer un ticket », visibles après une réponse

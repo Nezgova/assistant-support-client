@@ -131,7 +131,7 @@ Les entités sont en rectangle, les associations en ovale.
 Clé primaire en **gras**, clé étrangère précédée de `#`.
 
 - utilisateur (**id**, nom, prenom, email, mot_de_passe_hash, role, service, actif, date_creation)
-- categorie (**id**, libelle, description, urgence_defaut, active)
+- categorie (**id**, libelle, description, urgence_defaut, active, icone)
 - article (**id**, titre, probleme, solution, mots_cles, statut, #categorie_id, #auteur_id, date_creation, date_modification)
 - conversation (**id**, #utilisateur_id, statut, date_debut, date_fin)
 - message_chat (**id**, #conversation_id, emetteur, contenu, date_envoi)
@@ -150,7 +150,7 @@ Scripts : [V1__schema.sql](../src/main/resources/db/migration/V1__schema.sql) et
 
 Les maquettes utilisent le vrai thème de Neo. Le HTML de chaque écran se trouve dans [maquettes.html](maquettes/maquettes.html), prêt à copier dans une JSP.
 
-**Couleurs :** bleu marine `#11264a` et beige `#e8dcc6`. Le logo est le pavillon maritime de la lettre N, comme Neo.
+**Couleurs :** bleu marine `#0d2340` et beige `#d7b88c`, celles du logo. **Icônes :** [Lucide](https://lucide.dev), une par action et par catégorie.
 
 | Connexion | Assistant |
 |---|---|

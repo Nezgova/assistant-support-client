@@ -20,6 +20,7 @@ class Categorie {
   - description : String
   - urgenceDefaut : Urgence
   - active : boolean
+  - icone : String
 }
 class Article {
   - id : Long

@@ -49,6 +49,7 @@ Chacun a sa propre base dans XAMPP. Au démarrage, Neo exécute les nouveaux scr
 - Les commentaires expliquent **pourquoi**, pas ce que la ligne fait déjà.
 - Servlet → Service → DAO. Les règles de gestion et les droits sont **dans le service**.
 - Pages : utilisez `<neo:page>` et les classes de `neo.css`. Le HTML des écrans est déjà dans [maquettes.html](docs/maquettes/maquettes.html).
+- Icônes : `<neo:icone nom="ticket"/>`. Les noms possibles sont dans [icones.svg](src/main/webapp/ressources/icones.svg). Mettez-en une dans chaque bouton principal ; un bouton sans texte a besoin de `aria-label`.
 - Affichez les textes saisis avec `<c:out>` dans les JSP et `textContent` en JavaScript.
 - Ne versionnez jamais une clé d'API. Elle va dans `config-local.properties`.
 

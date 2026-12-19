@@ -44,6 +44,11 @@ public class Utilisateur {
         return prenom + " " + nom;
     }
 
+    /** Pour l'avatar : "Karim Tazi" donne "KT". */
+    public String getInitiales() {
+        return prenom.substring(0, 1) + nom.substring(0, 1);
+    }
+
     // Getters et setters
 
     public Long getId() {
