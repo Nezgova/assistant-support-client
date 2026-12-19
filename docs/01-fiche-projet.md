@@ -5,7 +5,7 @@
 | **Sujet** | N° 28, assistant de support client |
 | **Contexte** | Support informatique interne d'une entreprise |
 | **Technologies** | Jakarta EE, WebSocket, JPA, API d'IA appelée avec `java.net.http` |
-| **Équipe** | Étudiant 1, Étudiant 2, Étudiant 3 |
+| **Équipe** | NEZHARI Mohamed, ER-RAQUI Abdelouafi, AIT OUCHN Soufiane |
 
 ## Problème
 

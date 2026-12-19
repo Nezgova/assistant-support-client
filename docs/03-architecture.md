@@ -50,24 +50,24 @@ Chaque package a un seul responsable, pour limiter les conflits Git.
 
 | Package `ma.emsi.support.…` | Contenu | Responsable |
 |---|---|---|
-| `commun` | `JpaUtil`, configuration, exceptions | Étudiant 1 |
-| `modele` | Toutes les entités et énumérations | Étudiant 1 |
-| `ticket` | `TicketDao`, `TicketService`, `CalculateurPriorite`, servlets | Étudiant 1 |
-| `connaissance` | `ArticleDao`, `ArticleService`, servlets | Étudiant 2 |
-| `assistant` | `AssistantService`, `ClientIA`, `ConversationDao`, `AssistantEndpoint` | Étudiant 2 |
-| `compte` | Connexion, filtre, `UtilisateurService`, catégories | Étudiant 3 |
-| `tempsreel` | `TicketEndpoint`, `MessageTicketService` | Étudiant 3 |
-| `pilotage` | Tableau de bord, export | Étudiant 3 |
+| `commun` | `JpaUtil`, configuration, exceptions | Mohamed |
+| `modele` | Toutes les entités et énumérations | Mohamed |
+| `ticket` | `TicketDao`, `TicketService`, `CalculateurPriorite`, servlets | Mohamed |
+| `connaissance` | `ArticleDao`, `ArticleService`, servlets | Abdelouafi |
+| `assistant` | `AssistantService`, `ClientIA`, `ConversationDao`, `AssistantEndpoint` | Abdelouafi |
+| `compte` | Connexion, filtre, `UtilisateurService`, catégories | Soufiane |
+| `tempsreel` | `TicketEndpoint`, `MessageTicketService` | Soufiane |
+| `pilotage` | Tableau de bord, export | Soufiane |
 
 ## 4. Contrats entre les membres
 
-Ces signatures permettent à chacun d'avancer sans attendre les autres. L'étudiant 1 les ajoute au projet dès le départ. **Toute modification se décide à trois.**
+Ces signatures permettent à chacun d'avancer sans attendre les autres. Mohamed les ajoute au projet dès le départ. **Toute modification se décide à trois.**
 
 ```java
-// Placé en session sous la clé "utilisateur" par la connexion (étudiant 3)
+// Placé en session sous la clé "utilisateur" par la connexion (Soufiane)
 public record UtilisateurConnecte(Long id, String nomComplet, Role role) {}
 
-// Fourni par l'étudiant 1
+// Fourni par Mohamed
 public interface TicketService {
     Ticket creer(DemandeTicket demande, UtilisateurConnecte u);
     Ticket affecter(Long ticketId, Long technicienId, Priorite priorite, UtilisateurConnecte u);
@@ -84,7 +84,7 @@ public record DemandeTicket(Long conversationId, String titre, String descriptio
 public record FiltreTicket(String texte, StatutTicket statut, Priorite priorite,
                            Long categorieId, Long technicienId) {}   // null = pas de filtre
 
-// Fourni par l'étudiant 2
+// Fourni par Abdelouafi
 public interface AssistantService {
     Conversation demarrer(UtilisateurConnecte u);
     ReponseAssistant repondre(Long conversationId, String texte, UtilisateurConnecte u);
@@ -97,7 +97,7 @@ public interface ClientIA {
     String generer(String consigne, List<MessageChat> messages) throws IAException;
 }
 
-// Déclaré par l'étudiant 1, implémenté par l'étudiant 3
+// Déclaré par Mohamed, implémenté par Soufiane
 public interface EcouteurTicket {
     void surEvenement(EvenementTicket evenement);                    // appelé après le commit
 }
@@ -111,16 +111,16 @@ public record EvenementTicket(Long ticketId, ActionTicket action, String nouvell
 
 | Adresse | Méthodes | Rôles | Responsable |
 |---|---|---|---|
-| `/connexion`, `/deconnexion` | GET, POST | Public ; connecté | Étudiant 3 |
-| `/assistant` | GET | Employé | Étudiant 2 |
-| `/ws/assistant/{conversationId}` | WebSocket | Employé | Étudiant 2 |
-| `/articles`, `/articles/edition` | GET, POST | Tous en lecture ; technicien et manager en écriture | Étudiant 2 |
-| `/tickets`, `/tickets/detail` | GET | Tous, selon RG-08 et RG-09 | Étudiant 1 |
-| `/tickets/nouveau` | GET, POST | Employé | Étudiant 1 |
-| `/tickets/action` | POST | Selon l'action | Étudiant 1 |
-| `/ws/tickets/{ticketId}` | WebSocket | Demandeur, technicien affecté, manager | Étudiant 3 |
-| `/tableau-de-bord`, `/tickets/export` | GET | Manager | Étudiant 3 |
-| `/comptes`, `/categories` | GET, POST | Manager | Étudiant 3 |
+| `/connexion`, `/deconnexion` | GET, POST | Public ; connecté | Soufiane |
+| `/assistant` | GET | Employé | Abdelouafi |
+| `/ws/assistant/{conversationId}` | WebSocket | Employé | Abdelouafi |
+| `/articles`, `/articles/edition` | GET, POST | Tous en lecture ; technicien et manager en écriture | Abdelouafi |
+| `/tickets`, `/tickets/detail` | GET | Tous, selon RG-08 et RG-09 | Mohamed |
+| `/tickets/nouveau` | GET, POST | Employé | Mohamed |
+| `/tickets/action` | POST | Selon l'action | Mohamed |
+| `/ws/tickets/{ticketId}` | WebSocket | Demandeur, technicien affecté, manager | Soufiane |
+| `/tableau-de-bord`, `/tickets/export` | GET | Manager | Soufiane |
+| `/comptes`, `/categories` | GET, POST | Manager | Soufiane |
 
 ## 6. Fonctionnement de l'assistant
 

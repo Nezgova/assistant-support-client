@@ -17,9 +17,9 @@ Projet Java, sujet n° 28. **État : conception terminée, code à commencer.**
 
 ## Tâches par membre
 
-- [Étudiant 1 : socle et tickets](docs/taches/etudiant-1-tickets.md)
-- [Étudiant 2 : assistant et connaissances](docs/taches/etudiant-2-assistant.md)
-- [Étudiant 3 : comptes, temps réel et pilotage](docs/taches/etudiant-3-temps-reel.md)
+- [Mohamed : socle et tickets](docs/taches/mohamed-tickets.md)
+- [Abdelouafi : assistant et connaissances](docs/taches/abdelouafi-assistant.md)
+- [Soufiane : comptes, temps réel et pilotage](docs/taches/soufiane-temps-reel.md)
 
 ## Installer la base
 

@@ -1,6 +1,6 @@
-# Étudiant 1 : socle et tickets
+# Mohamed : socle et tickets
 
-**Nom :** à compléter · **Packages :** `commun`, `modele`, `ticket`
+**Nom :** NEZHARI Mohamed · **Packages :** `commun`, `modele`, `ticket`
 
 ## À lire avant de commencer (vous ou votre agent)
 

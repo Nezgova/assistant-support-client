@@ -1,6 +1,6 @@
-# Étudiant 2 : assistant et base de connaissances
+# Abdelouafi : assistant et base de connaissances
 
-**Nom :** à compléter · **Packages :** `connaissance`, `assistant`
+**Nom :** ER-RAQUI Abdelouafi · **Packages :** `connaissance`, `assistant`
 
 ## À lire avant de commencer (vous ou votre agent)
 
@@ -48,5 +48,5 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 - Ne gardez aucune transaction ouverte pendant l'appel à l'API.
 - N'envoyez à l'API ni le nom ni l'e-mail de l'employé.
 - Affichez la réponse de l'IA avec `textContent`, jamais `innerHTML`.
-- La création du ticket appartient à l'étudiant 1. Vous fournissez seulement le brouillon.
+- La création du ticket appartient à Mohamed. Vous fournissez seulement le brouillon.
 - Les tests utilisent `ClientIASimule`, jamais la vraie API.

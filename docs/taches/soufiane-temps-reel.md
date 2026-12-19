@@ -1,6 +1,6 @@
-# Étudiant 3 : comptes, temps réel et pilotage
+# Soufiane : comptes, temps réel et pilotage
 
-**Nom :** à compléter · **Packages :** `compte`, `tempsreel`, `pilotage`
+**Nom :** AIT OUCHN Soufiane · **Packages :** `compte`, `tempsreel`, `pilotage`
 
 ## À lire avant de commencer (vous ou votre agent)
 
