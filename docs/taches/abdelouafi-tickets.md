@@ -1,6 +1,6 @@
-# Mohamed : socle et tickets
+# Abdelouafi : tickets et base de connaissances
 
-**Nom :** NEZHARI Mohamed · **Packages :** `commun`, `modele`, `ticket`
+**Nom :** ER-RAQUI Abdelouafi · **Packages :** `ticket`, `connaissance`
 
 ## À lire avant de commencer (vous ou votre agent)
 
@@ -12,18 +12,7 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 
 ## Tâches
 
-### 1. Socle (branche `feature/socle`), à fusionner en premier
-
-- [ ] Projet Maven `war`, Java 17, dépendances de la section 1 de l'architecture
-- [ ] Démarrage sur Tomcat 10.1, procédure ajoutée au README
-- [ ] `JpaUtil` et `persistence.xml`, avec `DB_URL`, `DB_USER` et `DB_PASSWORD` lus dans l'environnement
-- [ ] Hibernate en mode `validate` : c'est `sql/01-schema.sql` qui crée les tables
-- [ ] Les 8 entités et les énumérations
-- [ ] Les interfaces et records de la section 4, les exceptions de la section 8
-
-**Terminé quand** l'application démarre et qu'une page affiche le nombre de tickets de la base.
-
-### 2. Logique métier (branche `feature/ticket-service`)
+### 1. Logique métier (branche `feature/ticket-service`)
 
 - [ ] `CalculateurPriorite` : matrice et délais
 - [ ] `TicketDao` : recherche, filtres, pagination
@@ -34,7 +23,7 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 
 **Terminé quand** les tests passent : les 9 cas de la matrice, chaque transition autorisée, les transitions interdites et les accès refusés.
 
-### 3. Pages (branche `feature/ticket-pages`)
+### 2. Pages des tickets (branche `feature/ticket-pages`)
 
 - [ ] Employé : création à partir du brouillon, liste de ses tickets, confirmation ou refus
 - [ ] Technicien : ses tickets, changement de statut, solution
@@ -44,8 +33,17 @@ Ne modifiez pas les packages des autres membres. Pour changer un contrat, demand
 
 **Terminé quand** un ticket passe de `NOUVEAU` à `CLOTURE` dans le navigateur, avec les trois rôles.
 
+### 3. Base de connaissances (branche `feature/articles`)
+
+- [ ] `ArticleDao` et `ArticleService` : brouillon, publication, droits
+- [ ] Pages : liste avec filtre par titre et catégorie, lecture, édition
+- [ ] Au moins 15 articles de démonstration dans `sql/02-donnees.sql`
+
+**Terminé quand** un technicien publie un article, et qu'un employé peut le lire mais pas le modifier.
+
 ## Points d'attention
 
 - Priorité finale et technicien sont fixés **ensemble** : la base refuse un ticket `ASSIGNE` sans les deux.
 - Deux managers peuvent affecter le même ticket. `@Version` provoque une erreur, à transformer en message clair.
 - Le demandeur du ticket est l'utilisateur en session, jamais un identifiant reçu du formulaire.
+- La recherche intelligente utilisée par le chatbot appartient à Mohamed (`RechercheArticles`).

@@ -7,7 +7,7 @@ Ces règles valent pour les membres de l'équipe et pour leurs agents d'IA.
 1. Ne jamais travailler directement sur `main`, qui doit toujours fonctionner.
 2. Créer une branche par tâche : `feature/connexion`, `fix/calcul-priorite`.
 3. Récupérer `main` avant de commencer et avant d'ouvrir une Pull Request.
-4. Faire relire chaque Pull Request par un autre membre.
+4. Faire relire chaque Pull Request par un autre membre. Le chef de projet la fusionne ensuite.
 5. Écrire des commits courts, en français : `feat: ajoute l'affectation d'un ticket`. Préfixes : `feat`, `fix`, `docs`, `test`, `refactor`.
 
 ## Code

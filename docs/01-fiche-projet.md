@@ -5,7 +5,7 @@
 | **Sujet** | N° 28, assistant de support client |
 | **Contexte** | Support informatique interne d'une entreprise |
 | **Technologies** | Jakarta EE, WebSocket, JPA, API d'IA appelée avec `java.net.http` |
-| **Équipe** | NEZHARI Mohamed, ER-RAQUI Abdelouafi, AIT OUCHN Soufiane |
+| **Équipe** | NEZHARI Mohamed (chef de projet), ER-RAQUI Abdelouafi, AIT OUCHN Soufiane |
 
 ## Problème
 

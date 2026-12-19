@@ -264,7 +264,7 @@ sequenceDiagram
     actor E as Employé
     participant W as AssistantEndpoint
     participant A as AssistantService
-    participant B as ArticleDao
+    participant B as RechercheArticles
     participant C as ClientIA
     participant T as TicketService
     E->>W: décrit son problème

@@ -52,9 +52,9 @@ Chaque package a un seul responsable, pour limiter les conflits Git.
 |---|---|---|
 | `commun` | `JpaUtil`, configuration, exceptions | Mohamed |
 | `modele` | Toutes les entités et énumérations | Mohamed |
-| `ticket` | `TicketDao`, `TicketService`, `CalculateurPriorite`, servlets | Mohamed |
+| `ticket` | `TicketDao`, `TicketService`, `CalculateurPriorite`, servlets | Abdelouafi |
 | `connaissance` | `ArticleDao`, `ArticleService`, servlets | Abdelouafi |
-| `assistant` | `AssistantService`, `ClientIA`, `ConversationDao`, `AssistantEndpoint` | Abdelouafi |
+| `assistant` | `AssistantService`, `RechercheArticles`, `ClientIA`, `ConversationDao`, `AssistantEndpoint` | Mohamed |
 | `compte` | Connexion, filtre, `UtilisateurService`, catégories | Soufiane |
 | `tempsreel` | `TicketEndpoint`, `MessageTicketService` | Soufiane |
 | `pilotage` | Tableau de bord, export | Soufiane |
@@ -67,7 +67,7 @@ Ces signatures permettent à chacun d'avancer sans attendre les autres. Mohamed 
 // Placé en session sous la clé "utilisateur" par la connexion (Soufiane)
 public record UtilisateurConnecte(Long id, String nomComplet, Role role) {}
 
-// Fourni par Mohamed
+// Fourni par Abdelouafi
 public interface TicketService {
     Ticket creer(DemandeTicket demande, UtilisateurConnecte u);
     Ticket affecter(Long ticketId, Long technicienId, Priorite priorite, UtilisateurConnecte u);
@@ -84,7 +84,7 @@ public record DemandeTicket(Long conversationId, String titre, String descriptio
 public record FiltreTicket(String texte, StatutTicket statut, Priorite priorite,
                            Long categorieId, Long technicienId) {}   // null = pas de filtre
 
-// Fourni par Abdelouafi
+// Fourni par Mohamed
 public interface AssistantService {
     Conversation demarrer(UtilisateurConnecte u);
     ReponseAssistant repondre(Long conversationId, String texte, UtilisateurConnecte u);
@@ -97,7 +97,7 @@ public interface ClientIA {
     String generer(String consigne, List<MessageChat> messages) throws IAException;
 }
 
-// Déclaré par Mohamed, implémenté par Soufiane
+// Déclaré par Mohamed, appelé par Abdelouafi, implémenté par Soufiane
 public interface EcouteurTicket {
     void surEvenement(EvenementTicket evenement);                    // appelé après le commit
 }
@@ -112,12 +112,12 @@ public record EvenementTicket(Long ticketId, ActionTicket action, String nouvell
 | Adresse | Méthodes | Rôles | Responsable |
 |---|---|---|---|
 | `/connexion`, `/deconnexion` | GET, POST | Public ; connecté | Soufiane |
-| `/assistant` | GET | Employé | Abdelouafi |
-| `/ws/assistant/{conversationId}` | WebSocket | Employé | Abdelouafi |
+| `/assistant` | GET | Employé | Mohamed |
+| `/ws/assistant/{conversationId}` | WebSocket | Employé | Mohamed |
 | `/articles`, `/articles/edition` | GET, POST | Tous en lecture ; technicien et manager en écriture | Abdelouafi |
-| `/tickets`, `/tickets/detail` | GET | Tous, selon RG-08 et RG-09 | Mohamed |
-| `/tickets/nouveau` | GET, POST | Employé | Mohamed |
-| `/tickets/action` | POST | Selon l'action | Mohamed |
+| `/tickets`, `/tickets/detail` | GET | Tous, selon RG-08 et RG-09 | Abdelouafi |
+| `/tickets/nouveau` | GET, POST | Employé | Abdelouafi |
+| `/tickets/action` | POST | Selon l'action | Abdelouafi |
 | `/ws/tickets/{ticketId}` | WebSocket | Demandeur, technicien affecté, manager | Soufiane |
 | `/tableau-de-bord`, `/tickets/export` | GET | Manager | Soufiane |
 | `/comptes`, `/categories` | GET, POST | Manager | Soufiane |

@@ -15,7 +15,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | D-07 | 19/12/2026 | API d'IA derrière l'interface `ClientIA` | Appel direct dans le service | Changer de fournisseur et tester sans réseau |
 | D-08 | 19/12/2026 | Recherche d'articles avec `FULLTEXT` | Base vectorielle | Suffisant pour quelques dizaines d'articles, rien à installer |
 
-**À décider :** fournisseur de l'API d'IA (Abdelouafi).
+**À décider :** fournisseur de l'API d'IA (Mohamed).
 
 ## 2. Problèmes et solutions
 
@@ -37,7 +37,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 
 - **Date :** 19/12/2026
 - **Problème :** « mon imprimante ne marche pas » renvoie le bon article (score 1,56), mais aussi ceux sur le Wi-Fi et le VPN (score 0,14). Les mots « ne » et « pas » sont pris en compte.
-- **Solution prévue :** retirer les mots vides français et ignorer les scores faibles (Abdelouafi).
+- **Solution prévue :** retirer les mots vides français et ignorer les scores faibles (Mohamed).
 - **Leçon :** tester la recherche avec de vraies phrases.
 
 ### Modèle à copier

@@ -17,8 +17,8 @@ Projet Java, sujet n° 28. **État : conception terminée, code à commencer.**
 
 ## Tâches par membre
 
-- [Mohamed : socle et tickets](docs/taches/mohamed-tickets.md)
-- [Abdelouafi : assistant et connaissances](docs/taches/abdelouafi-assistant.md)
+- [Mohamed (chef de projet) : socle, chatbot et API d'IA](docs/taches/mohamed-assistant.md)
+- [Abdelouafi : tickets et connaissances](docs/taches/abdelouafi-tickets.md)
 - [Soufiane : comptes, temps réel et pilotage](docs/taches/soufiane-temps-reel.md)
 
 ## Installer la base
