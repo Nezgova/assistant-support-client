@@ -38,10 +38,11 @@ Projet Maven, Hibernate, Flyway, entités, thème, menu commun et `ClientIASimul
 
 ## Tâche 8 : Gemini
 
-- [ ] `ClientIAGemini implements ClientIA`, avec `HttpClient` et un délai de 20 secondes
-- [ ] Lire `ia.modele` et `ia.cle` avec `Config`, et envoyer la clé dans l'en-tête `x-goog-api-key`
-- [ ] Choisir la version avec `ia.mode`
-- [ ] Toute erreur devient une `IAException`, et `AssistantService` affiche alors les articles trouvés
+- [x] `ClientIAGemini implements ClientIA`, avec `HttpClient` et un délai de 20 secondes
+- [x] Lire `ia.modele` et `ia.cle` avec `Config`, et envoyer la clé dans l'en-tête `x-goog-api-key`
+- [x] Choisir la version avec `ia.mode` : `ClientIA.creer()`
+- [x] Toute erreur devient une `IAException`
+- [ ] `AssistantService` affiche alors les articles trouvés
 
 **Terminé quand** Gemini répond, et que couper Internet n'empêche pas de créer un ticket.
 

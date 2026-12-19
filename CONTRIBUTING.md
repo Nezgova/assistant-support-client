@@ -51,7 +51,7 @@ Chacun a sa propre base dans XAMPP. Au démarrage, Neo exécute les nouveaux scr
 - Pages : utilisez `<neo:page>` et les classes de `neo.css`. Le HTML des écrans est déjà dans [maquettes.html](docs/maquettes/maquettes.html).
 - Icônes : `<neo:icone nom="ticket"/>`. Les noms possibles sont dans [icones.svg](src/main/webapp/ressources/icones.svg). Mettez-en une dans chaque bouton principal ; un bouton sans texte a besoin de `aria-label`.
 - Affichez les textes saisis avec `<c:out>` dans les JSP et `textContent` en JavaScript.
-- Ne versionnez jamais une clé d'API. Elle va dans `config-local.properties`.
+- La clé Gemini de l'équipe est dans `config.properties`. Ne la copiez nulle part ailleurs, et ne rendez jamais le dépôt public sans la supprimer dans Google AI Studio.
 
 ## Pour les agents
 

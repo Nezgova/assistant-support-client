@@ -17,7 +17,7 @@ Une ligne par tâche, dans l'ordre. Le ✅ ou le 🔵 se trouve dans la colonne 
 | 6 | Pages des tickets | Abdelouafi | 3 | 🔵 | | |
 | 7 | Comptes et catégories | Soufiane | 2 | 🔵 | | |
 | | **Dimanche 20, soir** | | | | | |
-| 8 | Connexion à Gemini | Mohamed | 4 | 🔵 | | |
+| 8 | Connexion à Gemini | Mohamed | 4 | | 🔵 | |
 | 9 | Pages des articles | Abdelouafi | 1 | 🔵 | | |
 | 10 | Ticket prérempli | Soufiane | 4 | 🔵 | | |
 | | **Lundi 21, matin** | | | | | |

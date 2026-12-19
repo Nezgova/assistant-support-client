@@ -59,6 +59,15 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Cause :** `JAVA_HOME` pointait vers un JDK désinstallé.
 - **Solution :** faire pointer `JAVA_HOME` vers le JDK installé.
 
+### P-06 : réponses de Gemini trop lentes
+
+- **Date :** 19/12/2026
+- **Membre :** Mohamed
+- **Problème :** `gemini-3.8-flash` répondait en 50 à 87 secondes, ou par l'erreur 503 `This model is currently experiencing high demand`.
+- **Cause :** les serveurs de ce modèle étaient surchargés.
+- **Solution :** utiliser `gemini-3.5-flash-lite`, qui répond en moins d'une seconde.
+- **Leçon :** mesurer le temps de réponse avant de choisir un modèle.
+
 ### Modèle à copier
 
 ```markdown

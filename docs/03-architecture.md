@@ -90,9 +90,9 @@ Quand un employé envoie un message :
 
 **Si Gemini ne répond pas** (pas d'Internet, quota atteint, plus de 20 secondes), Neo affiche directement les articles trouvés. L'employé peut toujours créer un ticket.
 
-**Pour activer Gemini sur votre poste :** créez une clé gratuite dans [Google AI Studio](https://aistudio.google.com), puis suivez `config-local.example.properties`. Sans clé, l'assistant simulé est utilisé.
+**Gemini est déjà activé :** la clé de l'équipe est dans `config.properties`. `ClientIA.creer()` choisit la version selon `ia.mode`. Pour travailler avec l'assistant simulé, suivez `config-local.example.properties`.
 
-- Modèle par défaut : `gemini-3.8-flash`, gratuit selon la page de tarifs consultée le 19/12/2026. Si le quota est atteint, changez `ia.modele`.
+- Modèle par défaut : `gemini-3.5-flash-lite`, gratuit selon la page de tarifs consultée le 19/12/2026. Le quota est partagé par l'équipe. S'il est atteint, changez `ia.modele`.
 - Dans l'offre gratuite, Google peut utiliser les textes envoyés pour améliorer ses produits. N'envoyez que des données fictives, et jamais le nom ni l'e-mail de l'employé.
 
 ## 7. Sécurité
@@ -104,5 +104,5 @@ Quand un employé envoie un message :
 | Injection SQL | Requêtes Hibernate avec paramètres |
 | Script dans un message | `<c:out>` dans les JSP, `textContent` en JavaScript |
 | Formulaire envoyé par un autre site | Cookie de session `SameSite=Lax`, et actions uniquement en `POST` |
-| Clé d'API publiée | Fichier `config-local.properties`, ignoré par Git |
+| Clé d'API publiée | Dépôt privé, clé lue par le serveur et jamais envoyée au navigateur |
 | Deux managers sur le même ticket | `@Version` : la seconde modification est refusée |
