@@ -84,9 +84,12 @@ Quand un employé envoie un message :
 1. Neo enregistre le message.
 2. `RechercheArticles` cherche au maximum 3 articles publiés, avec l'index `FULLTEXT` de la base.
 3. Neo envoie à Gemini une consigne, ces articles et la conversation.
-4. Gemini rédige une réponse à partir des articles. Neo l'enregistre et l'affiche.
+4. Gemini rédige une réponse et indique les numéros des articles utilisés. Neo n'affiche que ceux-là : la recherche compare des mots, pas le sens, et peut trouver un article sans rapport.
+5. Neo enregistre la réponse et l'affiche par WebSocket.
 
 **Consigne :** répondre en français, en étapes courtes, uniquement avec les articles fournis. Si aucun ne convient, le dire et proposer un ticket. Ne jamais demander de mot de passe.
+
+Un employé a une seule conversation ouverte. En commencer une autre passe l'ancienne à `ABANDONNEE`.
 
 **Si Gemini ne répond pas** (pas d'Internet, quota atteint, plus de 20 secondes), Neo affiche directement les articles trouvés. L'employé peut toujours créer un ticket.
 

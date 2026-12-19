@@ -40,7 +40,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 
 - **Date :** 19/12/2026
 - **Problème :** « mon imprimante ne marche pas » renvoie le bon article (score 1,56), mais aussi ceux sur le Wi-Fi et le VPN (score 0,14). Les mots « ne » et « pas » sont pris en compte.
-- **Solution prévue :** retirer les mots vides français et ignorer les scores faibles (Mohamed).
+- **Solution :** retirer les mots vides français et garder seulement les scores proches du meilleur.
 - **Leçon :** tester la recherche avec de vraies phrases.
 
 ### P-04 : Hibernate refuse les énumérations
@@ -68,6 +68,15 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Solution :** utiliser `gemini-3.5-flash-lite`, qui répond en moins d'une seconde.
 - **Leçon :** mesurer le temps de réponse avant de choisir un modèle.
 
+### P-07 : mauvais article affiché comme source
+
+- **Date :** 19/12/2026
+- **Membre :** Mohamed
+- **Problème :** « mon écran reste noir » affichait l'article sur l'imprimante.
+- **Cause :** les deux textes contiennent le mot « reste ». La recherche compare des mots, pas le sens.
+- **Solution :** Gemini indique les numéros des articles utilisés, et Neo n'affiche que ceux-là.
+- **Leçon :** tester aussi les questions qui n'ont pas de réponse.
+
 ### Modèle à copier
 
 ```markdown
@@ -88,6 +97,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 19/12/2026 | Équipe, avec un agent d'IA | Fiche projet, conception, script SQL, architecture, maquettes et répartition |
 | 19/12/2026 | Équipe, avec un agent d'IA | Base du projet : Maven, Hibernate, Flyway, entités, thème. Diagrammes refaits avec PlantUML |
 | 19/12/2026 | Équipe, avec un agent d'IA | Nouveau logo, icônes, interface et maquettes refaites |
+| 19/12/2026 | Mohamed, avec un agent d'IA | Chatbot : recherche d'articles, réponses de Gemini, page en temps réel et historique |
 
 ## 4. Plan du rapport
 

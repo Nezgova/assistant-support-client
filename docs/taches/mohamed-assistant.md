@@ -15,34 +15,35 @@
 
 Projet Maven, Hibernate, Flyway, entités, thème, menu commun et `ClientIASimule`.
 
-## Tâche 4 : recherche et assistant simulé
+## Tâche 4 : recherche et assistant simulé ✅
 
-- [ ] `RechercheArticles.rechercher(String texte)` : requête native `MATCH ... AGAINST` avec paramètre, articles publiés, 3 résultats au maximum
-- [ ] Retirer d'abord les mots vides (« mon », « ne », « pas », « le »…) et ignorer les scores trop faibles
-- [ ] `ConversationDao`, avec `messages(conversationId)` dans l'ordre d'envoi
-- [ ] `AssistantService` : `demarrer`, `repondre`, `marquerResolue`
-- [ ] Vérifier que la conversation appartient à l'utilisateur
+- [x] `RechercheArticles.rechercher(String texte)` : requête native `MATCH ... AGAINST` avec paramètre, articles publiés, 3 résultats au maximum
+- [x] Retirer d'abord les mots vides (« mon », « ne », « pas », « le »…) et ignorer les scores trop faibles
+- [x] `ConversationDao`, avec `messages(conversationId)` dans l'ordre d'envoi
+- [x] `AssistantService` : `demarrer`, `repondre`, `marquerResolue`
+- [x] Vérifier que la conversation appartient à l'utilisateur
 
 **Terminé quand** un test montre que « mon imprimante ne marche pas » trouve l'article sur l'imprimante, mais pas celui sur le VPN.
 
-## Tâche 5 : page du chatbot
+## Tâche 5 : page du chatbot ✅
 
-- [ ] `AssistantServlet` et `assistant.jsp`, à partir de la maquette 2
-- [ ] Accepter `/assistant?message=...` : la page d'accueil envoie ainsi la première question
-- [ ] `AssistantEndpoint` : reçoit un message par WebSocket et renvoie la réponse en JSON
-- [ ] Refuser la connexion si la conversation appartient à quelqu'un d'autre
-- [ ] Boutons « Problème résolu » et « Créer un ticket », visibles après une réponse
-- [ ] « Créer un ticket » ouvre `/tickets/nouveau?conversation=…`
+- [x] `AssistantServlet` et `assistant.jsp`, à partir de la maquette 2
+- [x] Accepter la première question de la page d'accueil, envoyée en `POST` pour qu'un rechargement ne la répète pas
+- [x] `AssistantEndpoint` : reçoit un message par WebSocket et renvoie la réponse en JSON
+- [x] Refuser la connexion si la conversation appartient à quelqu'un d'autre
+- [x] Boutons « Problème résolu » et « Créer un ticket », visibles après une réponse
+- [x] « Créer un ticket » ouvre `/tickets/nouveau?conversation=…`
 
 **Terminé quand** un employé discute avec l'assistant simulé dans le navigateur.
 
-## Tâche 8 : Gemini
+## Tâche 8 : Gemini ✅
 
 - [x] `ClientIAGemini implements ClientIA`, avec `HttpClient` et un délai de 20 secondes
 - [x] Lire `ia.modele` et `ia.cle` avec `Config`, et envoyer la clé dans l'en-tête `x-goog-api-key`
 - [x] Choisir la version avec `ia.mode` : `ClientIA.creer()`
 - [x] Toute erreur devient une `IAException`
-- [ ] `AssistantService` affiche alors les articles trouvés
+- [x] N'afficher que les articles réellement utilisés par Gemini
+- [x] Sans Gemini, `AssistantService` affiche les articles trouvés
 
 **Terminé quand** Gemini répond, et que couper Internet n'empêche pas de créer un ticket.
 

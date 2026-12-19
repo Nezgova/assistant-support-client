@@ -11,11 +11,11 @@
                 <img class="embleme" src="${racine}/ressources/icone.png" alt="">
                 <h1>Bonjour <c:out value="${utilisateur.prenom}"/>, quel est votre problème ?</h1>
                 <p>L'assistant cherche une solution. S'il n'en trouve pas, il vous aide à créer un ticket.</p>
-                <form class="saisie" action="${racine}/assistant">
+                <form class="saisie" action="${racine}/assistant" method="post">
                     <input name="message" placeholder="Par exemple : mon écran reste noir" aria-label="Votre problème" required>
                     <button class="bouton-icone plein" aria-label="Envoyer"><neo:icone nom="send"/></button>
                 </form>
-                <form class="sources" action="${racine}/assistant">
+                <form class="sources" action="${racine}/assistant" method="post">
                     <button class="puce" name="message" value="Mon imprimante ne marche pas"><neo:icone nom="printer"/>Imprimante en panne</button>
                     <button class="puce" name="message" value="Je n'ai plus Internet"><neo:icone nom="wifi"/>Plus d'Internet</button>
                     <button class="puce" name="message" value="J'ai oublié mon mot de passe"><neo:icone nom="key-round"/>Mot de passe oublié</button>

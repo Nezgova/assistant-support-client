@@ -11,13 +11,13 @@ Une ligne par tâche, dans l'ordre. Le ✅ ou le 🔵 se trouve dans la colonne 
 | | **Dimanche 20, matin** | | | | | |
 | 2 | Connexion et rôles | Soufiane | 1 | 🔵 | | |
 | 3 | Règles des tickets et priorité | Abdelouafi | 1 | 🔵 | | |
-| 4 | Recherche d'articles et assistant simulé | Mohamed | 1 | 🔵 | | |
+| 4 | Recherche d'articles et assistant simulé | Mohamed | 1 | | | ✅ |
 | | **Dimanche 20, après-midi** | | | | | |
-| 5 | Page du chatbot | Mohamed | 4 | 🔵 | | |
+| 5 | Page du chatbot | Mohamed | 4 | | | ✅ |
 | 6 | Pages des tickets | Abdelouafi | 3 | 🔵 | | |
 | 7 | Comptes et catégories | Soufiane | 2 | 🔵 | | |
 | | **Dimanche 20, soir** | | | | | |
-| 8 | Connexion à Gemini | Mohamed | 4 | | 🔵 | |
+| 8 | Connexion à Gemini | Mohamed | 4 | | | ✅ |
 | 9 | Pages des articles | Abdelouafi | 1 | 🔵 | | |
 | 10 | Ticket prérempli | Soufiane | 4 | 🔵 | | |
 | | **Lundi 21, matin** | | | | | |

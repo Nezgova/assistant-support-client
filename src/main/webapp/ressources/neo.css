@@ -72,6 +72,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bouton:hover { background: var(--marine-vif); }
 .bouton.secondaire { background: var(--surface); border-color: var(--trait); color: var(--texte); }
 .bouton.secondaire:hover { background: var(--marine-clair); }
+.bouton-icone:disabled { opacity: 0.5; cursor: default; }
+[hidden] { display: none !important; }
 .bouton.large { width: 100%; }
 .bouton-icone { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--texte-doux); cursor: pointer; }
 .bouton-icone:hover { background: var(--fond); color: var(--texte); }
@@ -82,6 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Panneau blanc, et encadré beige pour une information */
 .panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; padding: 22px; box-shadow: var(--ombre); }
 .panneau + .panneau { margin-top: 20px; }
+.deux-colonnes > .panneau { margin-top: 0; }
 .panneau > h2 { margin-bottom: 16px; }
 .encadre { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--beige-clair); color: #5b4320; }
 
@@ -128,9 +131,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .etiquette .icone { width: 15px; height: 15px; }
 .etiquette.CRITIQUE, .etiquette.retard { background: var(--rouge); color: #fff; }
 .etiquette.HAUTE { background: var(--rouge-clair); color: var(--rouge); }
-.etiquette.MOYENNE, .etiquette.EN_ATTENTE { background: var(--beige-clair); color: var(--beige-texte); }
-.etiquette.NOUVEAU, .etiquette.ASSIGNE, .etiquette.EN_COURS { background: var(--marine-clair); color: var(--marine-vif); }
-.etiquette.RESOLU, .etiquette.CLOTURE { background: var(--vert-clair); color: var(--vert); }
+.etiquette.MOYENNE, .etiquette.EN_ATTENTE, .etiquette.ESCALADEE { background: var(--beige-clair); color: var(--beige-texte); }
+.etiquette.NOUVEAU, .etiquette.ASSIGNE, .etiquette.EN_COURS, .etiquette.OUVERTE { background: var(--marine-clair); color: var(--marine-vif); }
+.etiquette.RESOLU, .etiquette.CLOTURE, .etiquette.RESOLUE { background: var(--vert-clair); color: var(--vert); }
 
 /* Message après une action */
 .message { display: flex; align-items: center; gap: 10px; padding: 12px 16px; margin-bottom: 20px; border-radius: 12px; background: var(--vert-clair); color: var(--vert); font-weight: 600; }
@@ -150,8 +153,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .saisie { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border: 1px solid var(--trait-champ); border-radius: 16px; background: var(--surface); }
 .saisie:focus-within { border-color: var(--marine-vif); box-shadow: 0 0 0 3px #c9daee; }
 .saisie input { flex: 1; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: none; }
+.source { margin-top: 8px; border: 1px solid var(--trait); border-radius: 12px; }
+.source summary { display: flex; align-items: center; gap: 8px; padding: 9px 13px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.source summary:hover { color: var(--marine-vif); }
+.source .icone { width: 17px; height: 17px; color: var(--beige-texte); }
+.source p { padding: 0 13px 12px; white-space: pre-line; }
+.suite { margin-bottom: 12px; }
+.attente::after { content: "..."; display: block; width: 24px; font-weight: 800; letter-spacing: 2px; animation: attente 1s ease-in-out infinite alternate; }
+.conversations { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 -10px; padding: 0; }
+.conversations a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: inherit; text-decoration: none; }
+.conversations a:hover { background: var(--fond); }
+.conversations a[aria-current] { background: var(--beige-clair); }
+.conversations a > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes attente { from { opacity: 0.25; } }
 @keyframes arrivee { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .ligne { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ligne, .attente::after { animation: none; } }
 
 /* Accueil de l'employé, et pages d'erreur */
 .accueil { max-width: 760px; margin: 5vh auto 0; text-align: center; }

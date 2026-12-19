@@ -17,9 +17,9 @@ Chacun écrit du Java, des requêtes Hibernate et des pages web.
 | Moment | Mohamed | Abdelouafi | Soufiane |
 |---|---|---|---|
 | **Samedi 19** | 1. Base du projet ✅ | | |
-| **Dimanche matin** | 4. Recherche et assistant simulé | 3. Règles des tickets | 2. Connexion et rôles |
-| **Dimanche après-midi** | 5. Page du chatbot | 6. Pages des tickets | 7. Comptes et catégories |
-| **Dimanche soir** | 8. Gemini | 9. Pages des articles | 10. Ticket prérempli |
+| **Dimanche matin** | 4. Recherche et assistant simulé ✅ | 3. Règles des tickets | 2. Connexion et rôles |
+| **Dimanche après-midi** | 5. Page du chatbot ✅ | 6. Pages des tickets | 7. Comptes et catégories |
+| **Dimanche soir** | 8. Gemini ✅ | 9. Pages des articles | 10. Ticket prérempli |
 | **Lundi matin** | 14. Vérification des pages | 13. Recherche et filtres | 11. Discussion en direct, 12. Tableau de bord |
 | **Lundi après-midi** | 15 et 16, avec l'équipe | 15 et 16 | 15 et 16 |
 
