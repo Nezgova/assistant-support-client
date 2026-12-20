@@ -22,6 +22,7 @@ import ma.emsi.neo.modele.Utilisateur;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -197,6 +198,18 @@ public class TicketService {
             case TECHNICIEN -> tickets.duTechnicien(u.getId());
             case MANAGER -> tickets.saufStatut(StatutTicket.NOUVEAU);
         };
+    }
+
+    /** La même liste que mesTickets, réduite par les filtres de la page (tâche 13). */
+    public List<Ticket> mesTickets(Utilisateur u, FiltreTickets filtre) {
+        return filtre.isVide() ? mesTickets(u) : tickets.rechercher(u, filtre);
+    }
+
+    /** Statuts proposés dans le filtre. Le manager ne voit pas les NOUVEAU dans cette liste : ils sont en haut, à affecter. */
+    public static List<StatutTicket> statutsFiltrables(Utilisateur u) {
+        return Arrays.stream(StatutTicket.values())
+                .filter(s -> u.getRole() != Role.MANAGER || s != StatutTicket.NOUVEAU)
+                .toList();
     }
 
     /** Manager : les tickets NOUVEAU, les plus prioritaires d'abord, puis les plus anciens. */

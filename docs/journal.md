@@ -110,6 +110,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Règles des tickets : calcul de la priorité, `TicketDao`, `TicketService` avec l'historique, 28 tests |
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Pages des tickets : création, listes, affectation par le manager, traitement par le technicien, confirmation, détail avec l'historique |
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Articles : `ArticleDao`, `ArticleService`, liste avec recherche, lecture, édition et publication (brouillons cachés aux employés), 10 nouveaux articles en SQL, 11 tests |
+| 20/12/2026 | Abdelouafi, avec un agent d'IA | Recherche et filtres des tickets : texte (titre, description, nom, numéro), statut, priorité et « En retard », requête JPQL selon le rôle, 9 tests |
 
 ## 4. Plan du rapport
 

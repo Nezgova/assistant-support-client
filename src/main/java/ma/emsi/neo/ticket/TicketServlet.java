@@ -16,6 +16,7 @@ import java.util.List;
 /**
  * Liste des tickets. Employé : ses demandes. Technicien : ses tickets à traiter.
  * Manager : les tickets à affecter (maquette 4), puis tous les autres.
+ * Filtres (tâche 13) : ?q= texte, ?statut=, ?priorite=, ?retard=1. Ils ne touchent pas la liste « à affecter ».
  */
 @WebServlet("/tickets")
 public class TicketServlet extends HttpServlet {
@@ -27,7 +28,12 @@ public class TicketServlet extends HttpServlet {
             throws ServletException, IOException {
         Utilisateur utilisateur = Pages.utilisateur(requete);
         Pages.lireMessages(requete);
-        requete.setAttribute("tickets", service.mesTickets(utilisateur));
+        FiltreTickets filtre = FiltreTickets.lire(requete.getParameter("q"), requete.getParameter("statut"),
+                requete.getParameter("priorite"), requete.getParameter("retard"));
+        requete.setAttribute("filtre", filtre);
+        requete.setAttribute("statutsFiltre", TicketService.statutsFiltrables(utilisateur));
+        requete.setAttribute("prioritesFiltre", Priorite.values());
+        requete.setAttribute("tickets", service.mesTickets(utilisateur, filtre));
 
         if (utilisateur.getRole() != Role.MANAGER) {
             requete.getRequestDispatcher("/WEB-INF/vues/tickets.jsp").forward(requete, reponse);

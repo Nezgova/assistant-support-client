@@ -1,0 +1,29 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Recherche et filtres de la liste des tickets (tâche 13). Inclus par tickets.jsp et tickets-a-affecter.jsp.
+     Attend : racine, filtre (FiltreTickets), statutsFiltre, prioritesFiltre ; choisi (manager) pour garder le ticket ouvert. --%>
+<form class="saisie" action="${racine}/tickets" method="get" role="search"
+      style="flex-wrap: wrap; row-gap: 4px; margin-bottom: 20px">
+    <c:if test="${not empty choisi}"><input type="hidden" name="id" value="${choisi.id}"></c:if>
+    <input name="q" value="<c:out value="${filtre.texte}"/>" style="min-width: 180px"
+           placeholder="Titre, description, nom ou numéro" aria-label="Rechercher un ticket">
+    <select name="statut" aria-label="Statut" style="padding: 8px; border: 0; background: none">
+        <option value="">Tous les statuts</option>
+        <c:forEach var="s" items="${statutsFiltre}">
+            <option value="${s}" ${filtre.statut == s ? 'selected' : ''}>${s.libelle}</option>
+        </c:forEach>
+    </select>
+    <select name="priorite" aria-label="Priorité" style="padding: 8px; border: 0; background: none">
+        <option value="">Toutes les priorités</option>
+        <c:forEach var="p" items="${prioritesFiltre}">
+            <option value="${p}" ${filtre.priorite == p ? 'selected' : ''}>${p.libelle}</option>
+        </c:forEach>
+    </select>
+    <label style="display: flex; align-items: center; gap: 6px; padding: 0 8px; white-space: nowrap; cursor: pointer">
+        <input type="checkbox" name="retard" value="1" ${filtre.enRetard ? 'checked' : ''}>En retard
+    </label>
+    <c:if test="${not filtre.vide}">
+        <a class="bouton-icone" href="${racine}/tickets${empty choisi ? '' : '?id='}${choisi.id}"
+           aria-label="Effacer les filtres" title="Effacer les filtres"><neo:icone nom="x"/></a>
+    </c:if>
+    <button class="bouton-icone plein" aria-label="Filtrer" title="Filtrer"><neo:icone nom="search"/></button>
+</form>

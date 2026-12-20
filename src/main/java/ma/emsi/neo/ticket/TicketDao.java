@@ -9,6 +9,8 @@ import ma.emsi.neo.modele.StatutTicket;
 import ma.emsi.neo.modele.Ticket;
 import ma.emsi.neo.modele.Utilisateur;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class TicketDao extends GenericDao<Ticket> {
@@ -90,5 +92,75 @@ public class TicketDao extends GenericDao<Ticket> {
 
     public Categorie categorie(Long id) {
         return JpaUtil.lire(em -> em.find(Categorie.class, id));
+    }
+
+    // ---------- Recherche et filtres (tâche 13) ----------
+
+    /**
+     * Les tickets que cet utilisateur voit dans sa liste (comme TicketService.mesTickets), réduits par les filtres.
+     * Du plus récent au plus ancien.
+     */
+    public List<Ticket> rechercher(Utilisateur u, FiltreTickets filtre) {
+        String jpql = requeteRecherche(u.getRole(), filtre);
+        return JpaUtil.lire(em -> {
+            var requete = em.createQuery(jpql, Ticket.class);
+            if (u.getRole() != Role.MANAGER) {
+                requete.setParameter("utilisateur", u.getId());
+            } else {
+                requete.setParameter("nouveau", StatutTicket.NOUVEAU);
+            }
+            if (filtre.texte() != null) {
+                requete.setParameter("motif", filtre.motif());
+            }
+            if (filtre.numero() != null) {
+                requete.setParameter("numero", filtre.numero());
+            }
+            if (filtre.statut() != null) {
+                requete.setParameter("statut", filtre.statut());
+            }
+            if (filtre.priorite() != null) {
+                requete.setParameter("priorite", filtre.priorite());
+            }
+            if (filtre.enRetard()) {
+                requete.setParameter("maintenant", LocalDateTime.now());
+                requete.setParameter("termines", List.of(StatutTicket.RESOLU, StatutTicket.CLOTURE, StatutTicket.ANNULE));
+            }
+            return requete.getResultList();
+        });
+    }
+
+    /**
+     * La requête JPQL de rechercher, construite selon le rôle et les filtres choisis.
+     * Le texte est cherché dans le titre, la description, le nom du demandeur et celui du technicien, ou comme numéro de ticket.
+     * Le technicien est en left join : un ticket sans technicien doit rester dans la liste.
+     * « En retard » reprend la règle de Ticket.isEnRetard : échéance dépassée et ticket pas terminé.
+     */
+    static String requeteRecherche(Role role, FiltreTickets filtre) {
+        List<String> conditions = new ArrayList<>();
+        conditions.add(switch (role) {
+            case EMPLOYE -> "t.demandeur.id = :utilisateur";
+            case TECHNICIEN -> "t.technicien.id = :utilisateur";
+            case MANAGER -> "t.statut <> :nouveau";
+        });
+        if (filtre.texte() != null) {
+            String texte = "lower(t.titre) like :motif escape '!'"
+                    + " or lower(t.description) like :motif escape '!'"
+                    + " or lower(concat(d.prenom, ' ', d.nom)) like :motif escape '!'"
+                    + " or lower(concat(tc.prenom, ' ', tc.nom)) like :motif escape '!'";
+            if (filtre.numero() != null) {
+                texte += " or t.id = :numero";
+            }
+            conditions.add("(" + texte + ")");
+        }
+        if (filtre.statut() != null) {
+            conditions.add("t.statut = :statut");
+        }
+        if (filtre.priorite() != null) {
+            conditions.add("t.priorite = :priorite");
+        }
+        if (filtre.enRetard()) {
+            conditions.add("t.dateEcheance < :maintenant and t.statut not in :termines");
+        }
+        return "select t from Ticket t join t.demandeur d left join t.technicien tc where " + String.join(" and ", conditions) + " order by t.id desc";
     }
 }

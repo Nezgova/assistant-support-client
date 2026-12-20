@@ -3,7 +3,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="neo" tagdir="/WEB-INF/tags" %>
-<%-- Manager : tickets à affecter (maquette 4), puis tous les tickets déjà pris en charge. --%>
+<%-- Manager : tickets à affecter (maquette 4), puis tous les tickets déjà pris en charge, avec recherche et filtres (tâche 13). --%>
 <c:set var="racine" value="${pageContext.request.contextPath}"/>
 <c:set var="nombre" value="${fn:length(aAffecter)}"/>
 <c:choose>
@@ -50,8 +50,14 @@
         </div>
     </c:if>
 
-    <h2 style="margin: 32px 0 14px">Tickets pris en charge</h2>
+    <h2 style="margin: 32px 0 14px">Tickets pris en charge<c:if test="${not filtre.vide}"><span class="doux" style="font-size: 15px; font-weight: 500"> · ${fn:length(tickets)} trouvé${fn:length(tickets) > 1 ? 's' : ''}</span></c:if></h2>
+    <c:if test="${not empty tickets or not filtre.vide}">
+        <%@ include file="tickets-filtres.jspf" %>
+    </c:if>
     <c:choose>
+        <c:when test="${empty tickets and not filtre.vide}">
+            <div class="panneau"><p class="doux" style="margin: 0">Aucun ticket ne correspond à ces filtres. <a href="${racine}/tickets${empty choisi ? '' : '?id='}${choisi.id}">Voir tous les tickets</a></p></div>
+        </c:when>
         <c:when test="${empty tickets}">
             <div class="panneau"><p class="doux" style="margin: 0">Aucun ticket n'a encore été affecté.</p></div>
         </c:when>
