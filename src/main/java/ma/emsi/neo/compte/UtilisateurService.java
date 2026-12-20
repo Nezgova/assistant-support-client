@@ -58,4 +58,12 @@ public class UtilisateurService {
 
         dao.enregistrer(utilisateur);
     }
+    public void changerEtat(Long id, Utilisateur connecte){
+        if(id.equals(connecte.getId())){
+            throw new RegleMetierException("Vous ne pouvez pas désactiver votre propre compte");
+        }
+        Utilisateur utilisateur = dao.trouver(id);
+        utilisateur.setActif(!utilisateur.isActif());
+        dao.enregistrer(utilisateur);
+    }
 }

@@ -7,6 +7,9 @@
         <a class="bouton" href="${racine}/comptes/edition"><neo:icone nom="plus"/>Ajouter un compte</a>
     </jsp:attribute>
     <jsp:body>
+        <c:if test="${not empty erreur}">
+            <p class="message erreur"><c:out value="${erreur}"/></p>
+        </c:if>
         <div class="panneau">
             <table class="tableau">
                 <tr>
@@ -24,7 +27,13 @@
                         <td>${u.role}</td>
                         <td><c:out value="${u.service}"/></td>
                         <td>${u.actif ? 'Actif' : 'Désactivé'}</td>
-                        <td><a href="${racine}/comptes/edition?id=${u.id}">Modifier</a></td>
+                        <td>
+                           <a href="${racine}/comptes/edition?id=${u.id}">Modifier</a>
+                           <form action="${racine}/comptes/etat" method="post" style="display:inline">
+                           <input type="hidden" name="id" value="${u.id}">
+                           <button class="bouton secondaire">${u.actif ? 'Désactiver' : 'Réactiver'}</button>
+                          </form>
+                        </td>
                     </tr>
                 </c:forEach>
             </table>
