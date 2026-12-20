@@ -9,6 +9,7 @@ import ma.emsi.neo.commun.RegleMetierException;
 import ma.emsi.neo.modele.Impact;
 import ma.emsi.neo.modele.Ticket;
 import ma.emsi.neo.modele.Utilisateur;
+import ma.emsi.neo.brouillon.BrouillonService;
 
 import java.io.IOException;
 
@@ -18,12 +19,14 @@ public class NouveauTicketServlet extends HttpServlet {
 
     private final TicketService service = new TicketService();
 
-    /** Formulaire vide en attendant BrouillonService.proposer, qui le préremplira (tâche 10). */
+    /** Formulaire prérempli à partir de la conversation (tâche 10, BrouillonService). */
     @Override
     protected void doGet(HttpServletRequest requete, HttpServletResponse reponse)
             throws ServletException, IOException {
         Utilisateur utilisateur = Pages.utilisateur(requete);
-        afficher(requete, reponse, utilisateur, new Ticket(), false);
+        // Tâche 10 : le formulaire est prérempli à partir de la conversation
+        Ticket formulaire = new BrouillonService().proposer(Pages.nombre(requete, "conversation"), utilisateur);
+        afficher(requete, reponse, utilisateur, formulaire, false);
     }
 
     @Override
