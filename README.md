@@ -38,8 +38,6 @@ Comptes de démonstration, mot de passe `Demo2026!` :
 | `technicien1@demo.test`, `technicien2@demo.test` | Technicien |
 | `employe1@demo.test`, `employe2@demo.test` | Employé |
 
-Tant que la connexion n'est pas développée, la page d'accueil permet de choisir un compte sans mot de passe.
-
 ## Documentation
 
 | Document | Contenu |
