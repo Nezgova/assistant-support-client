@@ -22,7 +22,7 @@ Une ligne par tâche, dans l'ordre. Le ✅ ou le 🔵 se trouve dans la colonne 
 | 10 | Ticket prérempli | Soufiane | 4 | | | ✅ |
 | | **Lundi 21, matin** | | | | | |
 | 11 | Discussion en temps réel | Soufiane | 6 |  | | ✅ |
-| 12 | Tableau de bord et export CSV | Soufiane | 3 | 🔵 | | |
+| 12 | Tableau de bord et export CSV | Soufiane | 3 |  | | ✅ |
 | 13 | Recherche et filtres des tickets | Abdelouafi | 6 | | | ✅ |
 | 14 | Vérification de toutes les pages avec les 3 rôles | Mohamed | 5, 6 | | | ✅ |
 | | **Lundi 21, après-midi** | | | | | |
