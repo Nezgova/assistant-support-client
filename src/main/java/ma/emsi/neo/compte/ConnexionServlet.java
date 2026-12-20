@@ -29,6 +29,9 @@ public class ConnexionServlet extends HttpServlet{
 
         try{
             Utilisateur utilisateur = service.connecter(email, motDePasse);
+            // Nouveau numéro de session : un numéro connu avant la connexion ne sert plus à rien.
+            requete.getSession();
+            requete.changeSessionId();
             requete.getSession().setAttribute("utilisateur", utilisateur);
             response.sendRedirect(requete.getContextPath() + "/");
         } catch (RegleMetierException e){

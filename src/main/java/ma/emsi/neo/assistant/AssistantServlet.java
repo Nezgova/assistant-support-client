@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 import ma.emsi.neo.commun.RegleMetierException;
 import ma.emsi.neo.modele.Conversation;
 import ma.emsi.neo.modele.Utilisateur;
+import ma.emsi.neo.ticket.Pages;
 
 import java.io.IOException;
 
@@ -32,7 +33,7 @@ public class AssistantServlet extends HttpServlet {
         String id = requete.getParameter("conversation");
         Conversation conversation = id == null
                 ? service.reprendre(utilisateur)
-                : service.consulter(Long.valueOf(id), utilisateur);
+                : service.consulter(Pages.nombre(requete, "conversation"), utilisateur);
 
         requete.setAttribute("conversation", conversation);
         requete.setAttribute("messages", conversations.messages(conversation.getId()));

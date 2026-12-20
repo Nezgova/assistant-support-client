@@ -10,7 +10,7 @@
         <c:if test="${not empty erreur}">
             <p class="message erreur"><c:out value="${erreur}"/></p>
         </c:if>
-        <div class="panneau">
+        <div class="panneau defile">
             <table class="tableau">
                 <tr>
                     <th>Nom</th>
@@ -24,15 +24,17 @@
                     <tr>
                         <td><c:out value="${u.nomComplet}"/></td>
                         <td><c:out value="${u.email}"/></td>
-                        <td>${u.role}</td>
+                        <td>${u.role.libelle}</td>
                         <td><c:out value="${u.service}"/></td>
-                        <td>${u.actif ? 'Actif' : 'Désactivé'}</td>
+                        <td><span class="etiquette ${u.actif ? 'RESOLU' : ''}">${u.actif ? 'Actif' : 'Désactivé'}</span></td>
                         <td>
-                           <a href="${racine}/comptes/edition?id=${u.id}">Modifier</a>
-                           <form action="${racine}/comptes/etat" method="post" style="display:inline">
-                           <input type="hidden" name="id" value="${u.id}">
-                           <button class="bouton secondaire">${u.actif ? 'Désactiver' : 'Réactiver'}</button>
-                          </form>
+                           <div class="actions">
+                                <a class="bouton secondaire" href="${racine}/comptes/edition?id=${u.id}"><neo:icone nom="pencil"/>Modifier</a>
+                                <form action="${racine}/comptes/etat" method="post">
+                                    <input type="hidden" name="id" value="${u.id}">
+                                    <button class="bouton secondaire">${u.actif ? 'Désactiver' : 'Réactiver'}</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 </c:forEach>

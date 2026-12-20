@@ -54,13 +54,25 @@ public class ClientIAGemini implements ClientIA {
         ObjectNode corps = json.createObjectNode();
         corps.putObject("systemInstruction").putArray("parts").addObject().put("text", consigne);
         ArrayNode contenus = corps.putArray("contents");
+        // Gemini ne connaît que deux rôles : "user" et "model".
+        String role = "";
         for (MessageChat message : messages) {
-            ObjectNode contenu = contenus.addObject();
-            // Gemini ne connaît que deux rôles : "user" et "model".
-            contenu.put("role", message.getEmetteur() == Emetteur.EMPLOYE ? "user" : "model");
-            contenu.putArray("parts").addObject().put("text", message.getContenu());
+            role = message.getEmetteur() == Emetteur.EMPLOYE ? "user" : "model";
+            ajouterContenu(contenus, role, message.getContenu());
         }
+        if (!role.equals("user")) {
+            // Gemini refuse (erreur 400) une conversation qui finit par sa propre réponse,
+            // ce qui est le cas quand on prépare un ticket.
+            ajouterContenu(contenus, "user", "Réponds maintenant en suivant ta consigne.");
+        }
+        // Peu de hasard : la même question doit donner à peu près la même réponse.
+        corps.putObject("generationConfig").put("temperature", 0.2);
         return json.writeValueAsString(corps);
+    }
+
+    private void ajouterContenu(ArrayNode contenus, String role, String texte) {
+        ObjectNode contenu = contenus.addObject().put("role", role);
+        contenu.putArray("parts").addObject().put("text", texte);
     }
 
     private String lireTexte(String reponse) throws IOException, IAException {

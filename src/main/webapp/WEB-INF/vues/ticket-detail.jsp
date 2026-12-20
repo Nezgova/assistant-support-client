@@ -22,7 +22,7 @@
 <c:set var="libelles" value="${fn:split('Nouveau,Assigné,En cours,Résolu,Clôturé', ',')}"/>
 <c:set var="icones" value="${fn:split('ticket,user-round,wrench,circle-check,lock', ',')}"/>
 
-<neo:page titre="${ticket.titre}"
+<neo:page titre="${ticket.titre}" actif="tickets"
           sousTitre="Ticket n° ${ticket.id}, créé ${Dates.depuis(ticket.dateCreation)} par ${ticket.demandeur.nomComplet}">
     <jsp:attribute name="outils">
         <c:if test="${not empty ticket.priorite}"><span class="etiquette ${ticket.priorite}"><neo:icone nom="flag"/>${ticket.priorite.libelle}</span></c:if>
@@ -93,7 +93,7 @@
                     <form class="panneau" action="${racine}/tickets/action" method="post">
                         <h2>Traitement</h2>
                         <input type="hidden" name="id" value="${ticket.id}">
-                        <p class="doux">${statut == 'ASSIGNE' ? 'Ce ticket vous a été confié.' : 'Ce ticket est en attente.'}</p>
+                        <p class="doux" style="margin-bottom: 16px">${statut == 'ASSIGNE' ? 'Ce ticket vous a été confié.' : 'Ce ticket est en attente.'}</p>
                         <button class="bouton large" name="action" value="commencer"><neo:icone nom="play"/>${statut == 'ASSIGNE' ? 'Commencer' : 'Reprendre'}</button>
                     </form>
                 </c:if>
@@ -114,7 +114,7 @@
                     <form class="panneau" action="${racine}/tickets/action" method="post">
                         <h2>Le problème est-il réglé ?</h2>
                         <input type="hidden" name="id" value="${ticket.id}">
-                        <p style="white-space: pre-line"><c:out value="${ticket.solution}"/></p>
+                        <p style="margin-bottom: 16px; white-space: pre-line"><c:out value="${ticket.solution}"/></p>
                         <div class="actions">
                             <button class="bouton" name="action" value="confirmer"><neo:icone nom="check"/>Oui, c'est réglé</button>
                             <button class="bouton secondaire" name="action" value="refuser"><neo:icone nom="undo-2"/>Non, pas encore</button>

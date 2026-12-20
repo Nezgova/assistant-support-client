@@ -38,7 +38,7 @@
             </div>
         </form>
         <aside>
-            <div class="encadre"><neo:icone nom="bot"/><p>Décrivez votre problème avec vos mots. Le manager fixera la priorité.</p></div>
+            <div class="encadre"><neo:icone nom="bot"/><p>${empty conversationId ? "Décrivez votre problème avec vos mots." : "L'assistant a rempli ce formulaire avec votre conversation. Vérifiez-le avant de l'envoyer."}</p></div>
             <div class="panneau" style="margin-top: 20px"><h2>Et ensuite ?</h2>
                 <dl class="details">
                     <div><neo:icone nom="flag"/><dt>Manager</dt><dd>Fixe la priorité</dd></div>

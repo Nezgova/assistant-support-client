@@ -31,7 +31,7 @@
                     <h2>Solution</h2>
                     <p style="white-space: pre-line"><c:out value="${article.solution}"/></p>
                 </div>
-                <p style="margin-top: 20px"><a href="${racine}/articles"><neo:icone nom="arrow-left"/> Tous les articles</a></p>
+                <p style="margin-top: 20px"><a class="bouton secondaire" href="${racine}/articles"><neo:icone nom="arrow-left"/>Tous les articles</a></p>
             </div>
 
             <aside>

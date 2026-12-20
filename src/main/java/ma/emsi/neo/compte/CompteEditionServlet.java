@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import ma.emsi.neo.commun.RegleMetierException;
 import ma.emsi.neo.modele.Role;
+import ma.emsi.neo.modele.Utilisateur;
+import ma.emsi.neo.ticket.Pages;
 
 import java.io.IOException;
 
@@ -21,9 +23,14 @@ public class CompteEditionServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest requete, HttpServletResponse reponse)
             throws ServletException, IOException {
-        String id = requete.getParameter("id");
-        if (id != null) {
-            requete.setAttribute("compte", dao.trouver(Long.valueOf(id)));
+        if (requete.getParameter("id") != null) {
+            Long id = Pages.nombre(requete, "id");
+            Utilisateur compte = id == null ? null : dao.trouver(id);
+            if (compte == null) {
+                reponse.sendError(404);
+                return;
+            }
+            requete.setAttribute("compte", compte);
         }
         requete.getRequestDispatcher("/WEB-INF/vues/compte-edition.jsp").forward(requete, reponse);
     }
@@ -45,7 +52,8 @@ public class CompteEditionServlet extends HttpServlet {
                     requete.getParameter("email"),
                     Role.valueOf(requete.getParameter("role")),
                     requete.getParameter("service"),
-                    requete.getParameter("motDePasse"));
+                    requete.getParameter("motDePasse"),
+                    Pages.utilisateur(requete));
             reponse.sendRedirect(requete.getContextPath() + "/comptes");
         } catch (RegleMetierException e) {
             requete.setAttribute("erreur", e.getMessage());

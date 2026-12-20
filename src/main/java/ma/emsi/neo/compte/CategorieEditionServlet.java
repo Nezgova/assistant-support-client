@@ -6,7 +6,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import ma.emsi.neo.commun.RegleMetierException;
+import ma.emsi.neo.modele.Categorie;
 import ma.emsi.neo.modele.Urgence;
+import ma.emsi.neo.ticket.Pages;
 
 import java.io.IOException;
 
@@ -19,9 +21,14 @@ public class CategorieEditionServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest requete, HttpServletResponse reponse)
             throws ServletException, IOException {
-        String id = requete.getParameter("id");
-        if (id != null) {
-            requete.setAttribute("categorie", dao.trouver(Long.valueOf(id)));
+        if (requete.getParameter("id") != null) {
+            Long id = Pages.nombre(requete, "id");
+            Categorie categorie = id == null ? null : dao.trouver(id);
+            if (categorie == null) {
+                reponse.sendError(404);
+                return;
+            }
+            requete.setAttribute("categorie", categorie);
         }
         requete.getRequestDispatcher("/WEB-INF/vues/categorie-edition.jsp").forward(requete, reponse);
     }

@@ -12,10 +12,10 @@
             <input type="hidden" name="id" value="${categorie.id}">
 
             <label class="champ"><span>Nom</span>
-                <input name="libelle" value="<c:out value='${categorie.libelle}'/>" required>
+                <input name="libelle" value="<c:out value='${empty param.libelle ? categorie.libelle : param.libelle}'/>" required>
             </label>
             <label class="champ"><span>Description</span>
-                <textarea name="description"><c:out value="${categorie.description}"/></textarea>
+                <textarea name="description"><c:out value="${empty param.description ? categorie.description : param.description}"/></textarea>
             </label>
             <label class="champ"><span>Urgence par défaut</span>
                 <select name="urgence">
@@ -24,13 +24,12 @@
                     <option value="HAUTE" ${categorie.urgenceDefaut == 'HAUTE' ? 'selected' : ''}>Haute</option>
                 </select>
             </label>
-            <label class="champ"><span>Icône</span>
-                <select name="icone">
-                    <c:forEach var="nom" items="circle-help,shield-alert,monitor,wifi,key-round,mail,app-window,printer,hard-drive-download">
-                        <option value="${nom}" ${categorie.icone == nom ? 'selected' : ''}>${nom}</option>
-                    </c:forEach>
-                </select>
-            </label>
+            <fieldset class="choix" style="grid-template-columns: repeat(auto-fill, 48px)"><legend>Icône</legend>
+                <c:set var="iconeChoisie" value="${empty categorie ? 'circle-help' : categorie.icone}"/>
+                <c:forEach var="nom" items="circle-help,shield-alert,monitor,wifi,key-round,mail,app-window,printer,hard-drive-download">
+                    <label title="${nom}"><input type="radio" name="icone" value="${nom}" aria-label="${nom}" ${iconeChoisie == nom ? 'checked' : ''}><neo:icone nom="${nom}"/></label>
+                </c:forEach>
+            </fieldset>
 
             <div class="actions">
                 <button class="bouton"><neo:icone nom="check"/>Enregistrer</button>

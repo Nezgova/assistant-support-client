@@ -7,7 +7,7 @@
         <a class="bouton" href="${racine}/categories/edition"><neo:icone nom="plus"/>Ajouter une catégorie</a>
     </jsp:attribute>
     <jsp:body>
-        <div class="panneau">
+        <div class="panneau defile">
             <table class="tableau">
                 <tr>
                     <th></th>
@@ -18,16 +18,18 @@
                 </tr>
                 <c:forEach var="cat" items="${categories}">
                     <tr>
-                        <td><neo:icone nom="${cat.icone}"/></td>
+                        <td><span class="pastille"><neo:icone nom="${cat.icone}"/></span></td>
                         <td><c:out value="${cat.libelle}"/></td>
-                        <td>${cat.urgenceDefaut}</td>
-                        <td>${cat.active ? 'Active' : 'Désactivée'}</td>
+                        <td><span class="etiquette ${cat.urgenceDefaut}">${cat.urgenceDefaut.libelle}</span></td>
+                        <td><span class="etiquette ${cat.active ? 'RESOLU' : ''}">${cat.active ? 'Active' : 'Désactivée'}</span></td>
                         <td>
-                            <a href="${racine}/categories/edition?id=${cat.id}">Modifier</a>
-                            <form action="${racine}/categories/etat" method="post" style="display:inline">
-                                <input type="hidden" name="id" value="${cat.id}">
-                                <button class="bouton secondaire">${cat.active ? 'Désactiver' : 'Réactiver'}</button>
-                            </form>
+                            <div class="actions">
+                                <a class="bouton secondaire" href="${racine}/categories/edition?id=${cat.id}"><neo:icone nom="pencil"/>Modifier</a>
+                                <form action="${racine}/categories/etat" method="post">
+                                    <input type="hidden" name="id" value="${cat.id}">
+                                    <button class="bouton secondaire">${cat.active ? 'Désactiver' : 'Réactiver'}</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 </c:forEach>

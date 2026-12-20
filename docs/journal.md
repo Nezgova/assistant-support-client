@@ -86,6 +86,24 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Solution :** ajouter `<%@ page pageEncoding="UTF-8" %>` en haut du `.jspf`.
 - **Leçon :** vérifier les accents de chaque page dans le navigateur.
 
+### P-09 : ticket prérempli sans l'IA
+
+- **Problème :** le formulaire reprenait le premier message comme titre et laissait la catégorie vide, comme si Gemini ne répondait pas.
+- **Cause :** Gemini refuse (erreur 400) une conversation qui finit par sa propre réponse. C'est toujours le cas quand l'employé clique sur « Créer un ticket ». L'erreur était cachée par la version de secours.
+- **Solution :** `ClientIAGemini` ajoute une dernière consigne côté utilisateur, et `BrouillonService` écrit l'erreur dans les logs.
+
+### P-10 : compte désactivé encore connecté
+
+- **Problème :** un compte désactivé par le manager pouvait continuer à utiliser le site jusqu'à sa déconnexion.
+- **Cause :** l'utilisateur était lu une seule fois, à la connexion, puis gardé dans la session.
+- **Solution :** `ConnexionFiltre` relit le compte dans la base à chaque page. Le changement de rôle est aussi pris en compte tout de suite.
+
+### P-11 : erreurs 500 sur des saisies refusées par la base
+
+- **Problème :** une catégorie en double, un nom trop long ou une adresse comme `?id=abc` affichaient une erreur 500.
+- **Cause :** ces cas n'étaient pas vérifiés avant d'arriver à la base.
+- **Solution :** les services vérifient les doublons et les longueurs et renvoient un message clair. Un identifiant faux donne une page 404 ou 403.
+
 ### Modèle à copier
 
 ```markdown
@@ -111,6 +129,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Pages des tickets : création, listes, affectation par le manager, traitement par le technicien, confirmation, détail avec l'historique |
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Articles : `ArticleDao`, `ArticleService`, liste avec recherche, lecture, édition et publication (brouillons cachés aux employés), 10 nouveaux articles en SQL, 11 tests |
 | 20/12/2026 | Abdelouafi, avec un agent d'IA | Recherche et filtres des tickets : texte (titre, description, nom, numéro), statut, priorité et « En retard », requête JPQL selon le rôle, 9 tests |
+| 20/12/2026 | Mohamed, avec un agent d'IA | Vérification de toutes les pages existantes avec les 3 rôles, sur ordinateur et téléphone. Scénario complet testé, problèmes P-09 à P-11 corrigés, pages des comptes et des catégories mises au thème |
 
 ## 4. Plan du rapport
 

@@ -120,6 +120,8 @@ public class BrouillonService {
             }
         } catch (Exception e) {
             // L'IA ne répond pas ou le JSON est faux : on garde la version sans IA
+            System.getLogger(BrouillonService.class.getName())
+                    .log(System.Logger.Level.WARNING, "Ticket prérempli sans IA", e);
         }
     }
 }

@@ -12,13 +12,13 @@
             <input type="hidden" name="id" value="${compte.id}">
 
             <label class="champ"><span>Nom</span>
-                <input name="nom" value="<c:out value='${compte.nom}'/>" required>
+                <input name="nom" value="<c:out value='${empty param.nom ? compte.nom : param.nom}'/>" required>
             </label>
             <label class="champ"><span>Prénom</span>
-                <input name="prenom" value="<c:out value='${compte.prenom}'/>" required>
+                <input name="prenom" value="<c:out value='${empty param.prenom ? compte.prenom : param.prenom}'/>" required>
             </label>
             <label class="champ"><span>E-mail</span>
-                <input type="email" name="email" value="<c:out value='${compte.email}'/>" required>
+                <input type="email" name="email" value="<c:out value='${empty param.email ? compte.email : param.email}'/>" required>
             </label>
             <label class="champ"><span>Rôle</span>
                 <select name="role">
@@ -28,7 +28,7 @@
                 </select>
             </label>
             <label class="champ"><span>Service</span>
-                <input name="service" value="<c:out value='${compte.service}'/>">
+                <input name="service" value="<c:out value='${empty param.service ? compte.service : param.service}'/>">
             </label>
             <label class="champ"><span>Mot de passe ${empty compte ? '' : '(laisser vide pour ne pas le changer)'}</span>
                 <input type="password" name="motDePasse">

@@ -76,7 +76,7 @@ public class AssistantService {
 
     /** RG-09 : un employé ne voit que ses propres conversations. */
     public Conversation consulter(Long conversationId, Utilisateur u) {
-        Conversation conversation = conversations.trouver(conversationId);
+        Conversation conversation = conversationId == null ? null : conversations.trouver(conversationId);
         if (conversation == null || !conversation.getUtilisateur().getId().equals(u.getId())) {
             throw new AccesRefuseException();
         }

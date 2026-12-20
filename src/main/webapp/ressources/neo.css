@@ -243,3 +243,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
     .ligne { max-width: 100%; }
     .entree .presentation { display: none; }
 }
+
+/* Les boutons d'une ligne de tableau restent côte à côte. */
+.tableau .actions { flex-wrap: nowrap; }

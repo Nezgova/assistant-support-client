@@ -47,10 +47,12 @@ Projet Maven, Hibernate, Flyway, entités, thème, menu commun et `ClientIASimul
 
 **Terminé quand** Gemini répond, et que couper Internet n'empêche pas de créer un ticket.
 
-## Tâche 14 : vérification
+## Tâche 14 : vérification ✅
 
-- [ ] Essayer chaque page avec un employé, un technicien et le manager
-- [ ] Vérifier l'affichage : même thème partout, pas de texte coupé
+- [x] Essayer chaque page avec un employé, un technicien et le manager
+- [x] Vérifier l'affichage : même thème partout, pas de texte coupé
+
+Le tableau de bord et la discussion (tâches 11 et 12) n'existaient pas encore : à vérifier pendant la tâche 15.
 
 ## Attention
 

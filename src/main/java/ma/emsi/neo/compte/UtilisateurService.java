@@ -23,9 +23,19 @@ public class UtilisateurService {
     }
     // Crée un compte (id == null) ou modifie un compte existant
     public void enregistrer(Long id, String nom, String prenom, String email,
-                            Role role, String service, String motDePasse) {
+                            Role role, String service, String motDePasse, Utilisateur connecte) {
         if (nom.isBlank() || prenom.isBlank() || email.isBlank()) {
             throw new RegleMetierException("Le nom, le prénom et l'e-mail sont obligatoires");
+        }
+
+        // Longueurs maximales des colonnes de la base
+        if (nom.length() > 80 || prenom.length() > 80 || service.length() > 80 || email.length() > 150) {
+            throw new RegleMetierException("Un champ est trop long : 80 caractères au maximum, 150 pour l'e-mail");
+        }
+
+        // Sinon le manager perdrait l'accès à cette page
+        if (connecte.getId().equals(id) && role != Role.MANAGER) {
+            throw new RegleMetierException("Vous ne pouvez pas retirer votre propre rôle de manager");
         }
 
         // Deux comptes ne peuvent pas avoir le même e-mail

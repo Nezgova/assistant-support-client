@@ -14,6 +14,17 @@ public class CategorieService {
             throw new RegleMetierException("Le nom de la catégorie est obligatoire");
         }
 
+        // Longueurs maximales des colonnes de la base
+        if (libelle.length() > 80 || description.length() > 255) {
+            throw new RegleMetierException("Le nom ne doit pas dépasser 80 caractères, et la description 255");
+        }
+        // Deux catégories ne peuvent pas avoir le même nom
+        for (Categorie autre : dao.trouverTous()) {
+            if (autre.getLibelle().equalsIgnoreCase(libelle.trim()) && !autre.getId().equals(id)) {
+                throw new RegleMetierException("Cette catégorie existe déjà");
+            }
+        }
+
         Categorie categorie;
         if (id == null) {
             categorie = new Categorie();
@@ -21,7 +32,7 @@ public class CategorieService {
             categorie = dao.trouver(id);
         }
 
-        categorie.setLibelle(libelle);
+        categorie.setLibelle(libelle.trim());
         categorie.setDescription(description);
         categorie.setUrgenceDefaut(urgence);
         categorie.setIcone(icone);
