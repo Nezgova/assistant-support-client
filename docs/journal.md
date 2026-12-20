@@ -104,6 +104,12 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Cause :** ces cas n'étaient pas vérifiés avant d'arriver à la base.
 - **Solution :** les services vérifient les doublons et les longueurs et renvoient un message clair. Un identifiant faux donne une page 404 ou 403.
 
+### P-12 : discussion d'un ticket après sa fin
+
+- **Problème :** on pouvait encore écrire dans la discussion d'un ticket clôturé ou annulé. Un message très long coupait aussi la connexion.
+- **Cause :** `DiscussionService` ne vérifiait que le message vide. La limite de 2000 caractères n'existait que dans la page.
+- **Solution :** le service refuse les messages sur un ticket clôturé ou annulé et ceux de plus de 2000 caractères. La page remplace alors le champ de saisie par une phrase. Un ticket résolu reste ouvert : l'employé peut répondre avant de confirmer.
+
 ### Modèle à copier
 
 ```markdown
@@ -130,6 +136,7 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 19/12/2026 | Abdelouafi, avec un agent d'IA | Articles : `ArticleDao`, `ArticleService`, liste avec recherche, lecture, édition et publication (brouillons cachés aux employés), 10 nouveaux articles en SQL, 11 tests |
 | 20/12/2026 | Abdelouafi, avec un agent d'IA | Recherche et filtres des tickets : texte (titre, description, nom, numéro), statut, priorité et « En retard », requête JPQL selon le rôle, 9 tests |
 | 20/12/2026 | Mohamed, avec un agent d'IA | Vérification de toutes les pages existantes avec les 3 rôles, sur ordinateur et téléphone. Scénario complet testé, problèmes P-09 à P-11 corrigés, pages des comptes et des catégories mises au thème |
+| 20/12/2026 | Mohamed, avec un agent d'IA | Test du projet complet après les tâches 11 et 12. Tableau de bord lisible sur téléphone, discussion fermée sur les tickets terminés (P-12), 1 test |
 
 ## 4. Plan du rapport
 

@@ -85,6 +85,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; padding: 22px; box-shadow: var(--ombre); }
 .panneau + .panneau { margin-top: 20px; }
 .deux-colonnes > .panneau { margin-top: 0; }
+/* Deux panneaux de même largeur (tableau de bord) ; l'un sous l'autre sur téléphone. */
+.deux-panneaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin-bottom: 20px; }
+.deux-panneaux > .panneau { margin: 0; }
 .panneau > h2 { margin-bottom: 16px; }
 .encadre { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--beige-clair); color: #5b4320; }
 
@@ -228,7 +231,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Téléphone et petite fenêtre */
 @media (max-width: 900px) {
-    .cadre, .entree, .deux-colonnes { grid-template-columns: minmax(0, 1fr); }
+    .cadre, .entree, .deux-colonnes, .deux-panneaux { grid-template-columns: minmax(0, 1fr); }
     .cadre { grid-template-rows: auto 1fr; }
     .menu { position: relative; height: auto; padding: 14px 16px 10px; border-right: 0; border-bottom: 1px solid var(--trait); }
     .marque { padding-bottom: 12px; }

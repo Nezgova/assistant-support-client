@@ -59,10 +59,17 @@
                     <h2>Discussion</h2>
                     <%-- Rempli par Soufiane (tâche 11) : messages en temps réel avec /ws/tickets/{ticketId}. --%>
                     <div id="discussion" class="discussion" data-ticket="${ticket.id}" data-moi="${sessionScope.utilisateur.id}" data-racine="${racine}"></div>
-                    <form class="saisie" id="saisie-ticket">
-                        <input id="texte-ticket" placeholder="Écrivez votre message" aria-label="Votre message" maxlength="2000" autocomplete="off" required>
-                        <button class="bouton-icone plein" aria-label="Envoyer"><neo:icone nom="send"/></button>
-                    </form>
+                    <c:choose>
+                        <c:when test="${statut == 'CLOTURE' or statut == 'ANNULE'}">
+                            <p class="doux" style="margin: 12px 0 0">Ce ticket est terminé : la discussion est fermée.</p>
+                        </c:when>
+                        <c:otherwise>
+                            <form class="saisie" id="saisie-ticket">
+                                <input id="texte-ticket" placeholder="Écrivez votre message" aria-label="Votre message" maxlength="2000" autocomplete="off" required>
+                                <button class="bouton-icone plein" aria-label="Envoyer"><neo:icone nom="send"/></button>
+                            </form>
+                        </c:otherwise>
+                    </c:choose>
                     <script src="${racine}/ressources/discussion.js"></script>
                 </div>
                 <div class="panneau">

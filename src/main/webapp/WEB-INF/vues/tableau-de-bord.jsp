@@ -20,7 +20,7 @@
                 <span><strong>${sansTicket} %</strong><span class="doux">résolus sans ticket</span></span></div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px">
+        <div class="deux-panneaux">
             <%-- La barre = part des tickets ouverts --%>
             <div class="panneau">
                 <h2>Tickets ouverts par catégorie</h2>
@@ -34,7 +34,7 @@
                     </div>
                 </c:forEach>
             </div>
-            <div class="panneau" style="margin: 0">
+            <div class="panneau">
                 <h2>En cours par technicien</h2>
                 <c:forEach var="charge" items="${techniciens}">
                     <div class="barre">

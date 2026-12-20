@@ -59,8 +59,9 @@ socket.onclose = () => {
     discussion.append(info);
 };
 
-// Envoi d'un message sans recharger la page
-formulaire.addEventListener('submit', evenement => {
+// Envoi d'un message sans recharger la page.
+// Sur un ticket clôturé ou annulé, la page n'affiche pas de formulaire : on lit seulement les messages.
+formulaire?.addEventListener('submit', evenement => {
     evenement.preventDefault();
     const contenu = texte.value.trim();
     if (contenu) {
