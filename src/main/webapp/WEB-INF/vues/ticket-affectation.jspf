@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Formulaire d'affectation du manager (RG-06, RG-07), inclus dans tickets-a-affecter.jsp et ticket-detail.jsp.
+     Attend : ${aAffecterTicket} (le ticket), ${techniciens}, et ${retourListe} (vrai pour revenir à la liste). --%>
+<form action="${racine}/tickets/action" method="post">
+    <input type="hidden" name="id" value="${aAffecterTicket.id}">
+    <input type="hidden" name="action" value="affecter">
+    <c:if test="${retourListe}"><input type="hidden" name="retour" value="liste"></c:if>
+    <%-- À la première affectation, la priorité proposée est choisie par défaut. --%>
+    <c:set var="prioriteActuelle" value="${empty aAffecterTicket.priorite ? aAffecterTicket.prioriteProposee : aAffecterTicket.priorite}"/>
+    <label class="champ"><span>Priorité finale</span>
+        <select name="priorite" required>
+            <c:forEach var="p" items="${priorites}">
+                <option value="${p}" ${p == prioriteActuelle ? 'selected' : ''}>${p.libelle}, ${p.delaiHeures} h${p == aAffecterTicket.prioriteProposee ? ' (proposée)' : ''}</option>
+            </c:forEach>
+        </select>
+    </label>
+    <label class="champ"><span>Technicien</span>
+        <select name="technicien" required>
+            <c:if test="${empty aAffecterTicket.technicien}"><option value="">Choisir un technicien</option></c:if>
+            <c:forEach var="charge" items="${techniciens}">
+                <option value="${charge.technicien.id}" ${charge.technicien.id == aAffecterTicket.technicien.id ? 'selected' : ''}><c:out value="${charge.technicien.nomComplet}"/>, ${charge.enCours} en cours</option>
+            </c:forEach>
+        </select>
+    </label>
+    <button class="bouton large"><neo:icone nom="check"/>${empty aAffecterTicket.technicien ? 'Affecter le ticket' : 'Enregistrer'}</button>
+</form>

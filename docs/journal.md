@@ -77,6 +77,15 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Solution :** Gemini indique les numéros des articles utilisés, et Neo n'affiche que ceux-là.
 - **Leçon :** tester aussi les questions qui n'ont pas de réponse.
 
+### P-08 : accents cassés dans un fichier inclus
+
+- **Date :** 19/12/2026
+- **Membre :** Abdelouafi
+- **Problème :** dans le formulaire d'affectation, « Priorité finale » s'affichait « PrioritÃ© finale ».
+- **Cause :** un fichier `.jspf` inclus avec `<%@ include %>` est lu en ISO-8859-1 par défaut, même si la page qui l'inclut est en UTF-8.
+- **Solution :** ajouter `<%@ page pageEncoding="UTF-8" %>` en haut du `.jspf`.
+- **Leçon :** vérifier les accents de chaque page dans le navigateur.
+
 ### Modèle à copier
 
 ```markdown
@@ -98,6 +107,9 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 | 19/12/2026 | Équipe, avec un agent d'IA | Base du projet : Maven, Hibernate, Flyway, entités, thème. Diagrammes refaits avec PlantUML |
 | 19/12/2026 | Équipe, avec un agent d'IA | Nouveau logo, icônes, interface et maquettes refaites |
 | 19/12/2026 | Mohamed, avec un agent d'IA | Chatbot : recherche d'articles, réponses de Gemini, page en temps réel et historique |
+| 19/12/2026 | Abdelouafi, avec un agent d'IA | Règles des tickets : calcul de la priorité, `TicketDao`, `TicketService` avec l'historique, 28 tests |
+| 19/12/2026 | Abdelouafi, avec un agent d'IA | Pages des tickets : création, listes, affectation par le manager, traitement par le technicien, confirmation, détail avec l'historique |
+| 19/12/2026 | Abdelouafi, avec un agent d'IA | Articles : `ArticleDao`, `ArticleService`, liste avec recherche, lecture, édition et publication (brouillons cachés aux employés), 10 nouveaux articles en SQL, 11 tests |
 
 ## 4. Plan du rapport
 
