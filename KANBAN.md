@@ -19,7 +19,7 @@ Une ligne par tâche, dans l'ordre. Le ✅ ou le 🔵 se trouve dans la colonne 
 | | **Dimanche 20, soir** | | | | | |
 | 8 | Connexion à Gemini | Mohamed | 4 | | | ✅ |
 | 9 | Pages des articles | Abdelouafi | 1 | | | ✅ |
-| 10 | Ticket prérempli | Soufiane | 4 | 🔵 | | |
+| 10 | Ticket prérempli | Soufiane | 4 | 🔵 | | ✅ |
 | | **Lundi 21, matin** | | | | | |
 | 11 | Discussion en temps réel | Soufiane | 6 | 🔵 | | |
 | 12 | Tableau de bord et export CSV | Soufiane | 3 | 🔵 | | |
