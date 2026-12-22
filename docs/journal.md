@@ -110,6 +110,13 @@ Ce fichier sert de base au rapport final. Chacun y ajoute ses décisions et ses 
 - **Cause :** `DiscussionService` ne vérifiait que le message vide. La limite de 2000 caractères n'existait que dans la page.
 - **Solution :** le service refuse les messages sur un ticket clôturé ou annulé et ceux de plus de 2000 caractères. La page remplace alors le champ de saisie par une phrase. Un ticket résolu reste ouvert : l'employé peut répondre avant de confirmer.
 
+### P-13 : export CSV sur une seule colonne
+
+- **Problème :** ouvert dans Excel, le fichier `tickets.csv` mettait chaque ligne entière dans la première colonne.
+- **Cause :** les champs étaient séparés par des « ; ». Excel utilise le séparateur des réglages de Windows : « ; » sur un PC réglé en français, mais « , » sur un PC réglé en anglais. Ajouter la ligne `sep=;` séparait bien les colonnes, mais cassait les accents.
+- **Solution :** le fichier est écrit en UTF-16 avec des tabulations. Testé dans Excel : 10 colonnes et des accents corrects, quel que soit le réglage du PC.
+- **Leçon :** tester un fichier exporté dans le logiciel où il sera ouvert, et sur un poste réglé autrement.
+
 ### Modèle à copier
 
 ```markdown
